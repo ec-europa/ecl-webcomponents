@@ -24,6 +24,7 @@
     "cross-env": "10.1.0"
   },
   "dependencies": {
+    "@ecl/web-components-source": "0.32.0",
     "@ecl/web-components-icon": "0.32.0",
     "@ecl/web-components-link": "0.32.0"
   },

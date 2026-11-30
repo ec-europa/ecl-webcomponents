@@ -14,7 +14,8 @@
   },
   "dependencies": {
     "@ecl/web-components-button": "0.32.0",
-    "@ecl/web-components-icon": "0.32.0"
+    "@ecl/web-components-icon": "0.32.0",
+    "@ecl/web-components-source": "0.32.0"
   },
   "devDependencies": {
     "@ecl/animated-numbers": "5.5.0",

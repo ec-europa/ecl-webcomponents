@@ -710,6 +710,9 @@ importers:
       '@ecl/web-components-icon':
         specifier: 0.32.0
         version: link:../ecl-icon
+      '@ecl/web-components-source':
+        specifier: 0.32.0
+        version: link:../ecl-source
     devDependencies:
       '@ecl/animated-numbers':
         specifier: 5.5.0
@@ -768,6 +771,13 @@ importers:
         version: 10.1.0
 
   src/components/ecl-blockquote:
+    dependencies:
+      '@ecl/web-components-picture':
+        specifier: 0.32.0
+        version: link:../ecl-picture
+      '@ecl/web-components-source':
+        specifier: 0.32.0
+        version: link:../ecl-source
     devDependencies:
       '@ecl/blockquote':
         specifier: 5.5.0
@@ -1175,6 +1185,9 @@ importers:
       '@ecl/web-components-link':
         specifier: 0.32.0
         version: link:../ecl-link
+      '@ecl/web-components-source':
+        specifier: 0.32.0
+        version: link:../ecl-source
     devDependencies:
       '@ecl/builder':
         specifier: 5.5.0
@@ -2286,6 +2299,27 @@ importers:
         specifier: 5.5.0
         version: 5.5.0
       '@ecl/social-media-follow':
+        specifier: 5.5.0
+        version: 5.5.0
+      '@ecl/theme-ec':
+        specifier: 5.5.0
+        version: 5.5.0
+      '@ecl/theme-eu':
+        specifier: 5.5.0
+        version: 5.5.0
+      cross-env:
+        specifier: 10.1.0
+        version: 10.1.0
+
+  src/components/ecl-source:
+    devDependencies:
+      '@ecl/builder':
+        specifier: 5.5.0
+        version: 5.5.0(patch_hash=8c6a0c71bd0fb3a07d589ce348593f4bd7e40881c564b74d670668559b51d904)(@types/babel__core@7.20.5)(debug@4.4.3(supports-color@10.2.2))(eslint@9.39.2(jiti@1.21.7)(supports-color@10.2.2))(rolldown@1.3.3)(supports-color@10.2.2)
+      '@ecl/mixins-typography':
+        specifier: 5.5.0
+        version: 5.5.0
+      '@ecl/source':
         specifier: 5.5.0
         version: 5.5.0
       '@ecl/theme-ec':

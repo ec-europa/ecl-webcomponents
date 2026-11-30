@@ -47,9 +47,7 @@ export const EclAnimatedNumbers: StencilVueComponent<JSX.EclAnimatedNumbers> = /
   'withBackground',
   'fullWidth',
   'noScript',
-  'counterColor',
-  'sources',
-  'sourcesLabel'
+  'counterColor'
 ]);
 
 
@@ -65,9 +63,7 @@ export const EclAnimatedNumbersItem: StencilVueComponent<JSX.EclAnimatedNumbersI
   'description',
   'itemPrefixLabel',
   'itemSuffixLabel',
-  'value',
-  'sources',
-  'sourcesLabel'
+  'value'
 ]);
 
 
@@ -323,15 +319,16 @@ export const EclFactFigures: StencilVueComponent<JSX.EclFactFigures> = /*@__PURE
   'theme',
   'styleClass',
   'columns',
+  'variant',
+  'backgroundColor',
+  'fullWidth',
   'displayIcons',
   'colorMode',
   'centered',
   'viewAllLinkPath',
   'viewAllLinkLabel',
   'iconSize',
-  'fontSize',
-  'sources',
-  'sourcesLabel'
+  'fontSize'
 ]);
 
 
@@ -341,9 +338,7 @@ export const EclFactFiguresItem: StencilVueComponent<JSX.EclFactFiguresItem> = /
   'icon',
   'value',
   'itemTitle',
-  'iconTransform',
-  'sources',
-  'sourcesLabel'
+  'iconTransform'
 ]);
 
 
@@ -1280,6 +1275,24 @@ export const EclSocialMediaFollowItem: StencilVueComponent<JSX.EclSocialMediaFol
   'hideLabel',
   'family',
   'color'
+]);
+
+
+export const EclSource: StencilVueComponent<JSX.EclSource> = /*@__PURE__*/ defineContainer<JSX.EclSource>('ecl-source', undefined, [
+  'theme',
+  'styleClass',
+  'label',
+  'inverted',
+  'listClass',
+  'labelClass'
+]);
+
+
+export const EclSourceItem: StencilVueComponent<JSX.EclSourceItem> = /*@__PURE__*/ defineContainer<JSX.EclSourceItem>('ecl-source-item', undefined, [
+  'theme',
+  'styleClass',
+  'link',
+  'branded'
 ]);
 
 

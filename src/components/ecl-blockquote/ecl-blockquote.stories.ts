@@ -6,6 +6,7 @@ const getArgs = () => {
     language: 'en',
     image: false,
     imageAlt: 'Image alternative text',
+    sources: true,
   };
 };
 
@@ -112,6 +113,11 @@ const getArgTypes = () => {
       type: { name: 'string' },
       description: "To increase accessibility",
     },
+    sources: {
+      name: 'with sources',
+      type: { name: 'boolean'},
+      description: 'Show/hide sources',
+    },
   };
 };
 
@@ -128,6 +134,28 @@ const Template = (args) =>
   language="${args.language}"
 >
   ${args.quote}
+  ${args.sources ? 
+  `<div slot="sources">
+    <ecl-source
+      label="Sources:"
+      style-class="${`ecl-blockquote__sources sc-ecl-blockquote-${args.theme}`}"
+    >
+      <ecl-source-item
+        style-class="ecl-blockquote__source"
+        link="/example.html"
+        branded
+      >
+        Eurostat
+      </ecl-source-item>
+      <ecl-source-item
+        style-class="ecl-blockquote__source"
+        link="/example.html"
+        branded
+      >
+        DG CNECT
+      </ecl-source-item>
+    </ecl-source>
+  </div>` : ''}
 </ecl-blockquote>`;
 
 export const Blockquote = Template.bind({});
