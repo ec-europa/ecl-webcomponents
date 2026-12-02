@@ -11,7 +11,6 @@ const getArgs = () => {
     ratio: '3-2',
     visibleItems: 8,
     disableOverlay: false,
-    withoutTitle: false,
   };
 };
 
