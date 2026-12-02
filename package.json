@@ -127,7 +127,7 @@
     "replace-in-file": "7.1.0",
     "rimraf": "6.1.4",
     "storybook": "11.0.0",
-    "storybook-addon-rtl": "3.0.2",
+    "storybook-addon-rtl": "4.0.0--canary.54.1535dd4.0",
     "stylelint": "17.16.0",
     "stylelint-config-css-modules": "4.6.0",
     "stylelint-config-prettier": "9.0.5",
