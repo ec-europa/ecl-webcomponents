@@ -1368,6 +1368,16 @@ importers:
         version: 10.1.0
 
   src/components/ecl-gallery:
+    dependencies:
+      '@ecl/web-components-button':
+        specifier: 0.32.0
+        version: link:../ecl-button
+      '@ecl/web-components-link':
+        specifier: 0.32.0
+        version: link:../ecl-link
+      '@ecl/web-components-slider':
+        specifier: 0.32.0
+        version: link:../ecl-slider
     devDependencies:
       '@ecl/builder':
         specifier: 5.5.0

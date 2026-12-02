@@ -925,15 +925,15 @@ export namespace Components {
          */
         "fullWidth": boolean;
         /**
-          * @default false
-         */
-        "grid": boolean;
-        /**
           * @default 1
          */
         "gridTemplate": number;
         "meta": string;
         "nextLabel": string;
+        /**
+          * @default false
+         */
+        "noHover": boolean;
         /**
           * @default false
          */
@@ -955,6 +955,7 @@ export namespace Components {
          */
         "styleClass": string;
         "theme": string;
+        "variant": string;
         "viewAllExpandedLabel": string;
         "viewAllLabel": string;
         /**
@@ -4717,15 +4718,15 @@ declare namespace LocalJSX {
          */
         "fullWidth"?: boolean;
         /**
-          * @default false
-         */
-        "grid"?: boolean;
-        /**
           * @default 1
          */
         "gridTemplate"?: number;
         "meta"?: string;
         "nextLabel"?: string;
+        /**
+          * @default false
+         */
+        "noHover"?: boolean;
         /**
           * @default false
          */
@@ -4747,6 +4748,7 @@ declare namespace LocalJSX {
          */
         "styleClass"?: string;
         "theme"?: string;
+        "variant"?: string;
         "viewAllExpandedLabel"?: string;
         "viewAllLabel"?: string;
         /**
@@ -7170,17 +7172,18 @@ declare namespace LocalJSX {
         "styleClass": string;
         "theme": string;
         "noScript": boolean;
+        "variant": string;
         "slidesNumber": number;
         "counterLabel": string;
         "counterSeparator": string;
         "description": string;
         "meta": string;
-        "grid": boolean;
         "gridTemplate": number;
         "ratio": string;
         "nextLabel": string;
         "prevLabel": string;
         "closeLabel": string;
+        "noHover": boolean;
         "shareLabel": string;
         "footerLinkPath": string;
         "footerLinkLabel": string;
