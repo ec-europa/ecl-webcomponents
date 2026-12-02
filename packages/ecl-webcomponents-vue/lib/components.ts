@@ -553,6 +553,7 @@ export const EclGalleryItem: StencilVueComponent<JSX.EclGalleryItem> = /*@__PURE
   'ariaLabel',
   'publicationDate',
   'videoLength',
+  'titleAlwaysVisible',
   'itemTitle',
   'meta',
   'type',
@@ -1452,7 +1453,9 @@ export const EclTag: StencilVueComponent<JSX.EclTag> = /*@__PURE__*/ defineConta
   'external',
   'colorMode',
   'variant',
+  'iconFamily',
   'url',
+  'icon',
   'noWrap',
   'removeTag'
 ], [

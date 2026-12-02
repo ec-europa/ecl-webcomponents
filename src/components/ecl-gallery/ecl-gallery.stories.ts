@@ -2,7 +2,7 @@ import { randomizedLink } from "../../utils/randomizedLink";
 
 const getArgs = () => {
   return {
-    variant: 'Default',
+    variant: '',
     fullWidth: false,
     expandable: true,
     thumbZoom: false,

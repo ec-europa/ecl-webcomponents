@@ -7,7 +7,9 @@ exports[`ecl-tag renders correctly as a tag set 1`] = `
       <ecl-tag url="/example.html" variant="link">
         <!---->
         <a class="ecl-tag ecl-tag--link" href="/example.html">
-          A link ECL tag
+          <span class="ecl-tag__label">
+            A link ECL tag
+          </span>
         </a>
       </ecl-tag>
     </li>
@@ -15,10 +17,12 @@ exports[`ecl-tag renders correctly as a tag set 1`] = `
       <ecl-tag variant="removable">
         <!---->
         <button class="ecl-tag ecl-tag--removable" type="button">
-          A removable ECL tag
+          <span class="ecl-tag__label">
+            A removable ECL tag
+          </span>
           <span class="ecl-tag__icon">
             <ecl-icon style-class="ecl-tag__icon-close sc-ecl-tag-ec">
-              <span class="ecl-icon ecl-icon--xs ecl-tag__icon-close sc-ecl-tag-ec wt-icon--close-outline wt-icon--placeholder"></span>
+              <span class="ecl-icon ecl-icon--xs ecl-tag__icon-close sc-ecl-tag-ec wt-icon--placeholder wt-icon-phosphor--x"></span>
             </ecl-icon>
           </span>
         </button>
@@ -32,7 +36,9 @@ exports[`ecl-tag renders correctly in the link variant 1`] = `
 <ecl-tag url="/example.html" variant="link">
   <!---->
   <a class="ecl-tag ecl-tag--link" href="/example.html">
-    A link ECL tag
+    <span class="ecl-tag__label">
+      A link ECL tag
+    </span>
   </a>
 </ecl-tag>
 `;
@@ -41,10 +47,12 @@ exports[`ecl-tag renders correctly in the removable variant 1`] = `
 <ecl-tag variant="removable">
   <!---->
   <button class="ecl-tag ecl-tag--removable" type="button">
-    A removable ECL tag
+    <span class="ecl-tag__label">
+      A removable ECL tag
+    </span>
     <span class="ecl-tag__icon">
       <ecl-icon style-class="ecl-tag__icon-close sc-ecl-tag-ec">
-        <span class="ecl-icon ecl-icon--xs ecl-tag__icon-close sc-ecl-tag-ec wt-icon--close-outline wt-icon--placeholder"></span>
+        <span class="ecl-icon ecl-icon--xs ecl-tag__icon-close sc-ecl-tag-ec wt-icon--placeholder wt-icon-phosphor--x"></span>
       </ecl-icon>
     </span>
   </button>
@@ -55,13 +63,32 @@ exports[`ecl-tag renders correctly with a custom color mode 1`] = `
 <ecl-tag color-mode="blue-navy" variant="removable">
   <!---->
   <button class="ecl-color-mode--blue-navy ecl-tag ecl-tag--removable" type="button">
-    A removable ECL tag
+    <span class="ecl-tag__label">
+      A removable ECL tag
+    </span>
     <span class="ecl-tag__icon">
       <ecl-icon style-class="ecl-tag__icon-close sc-ecl-tag-ec">
-        <span class="ecl-icon ecl-icon--xs ecl-tag__icon-close sc-ecl-tag-ec wt-icon--close-outline wt-icon--placeholder"></span>
+        <span class="ecl-icon ecl-icon--xs ecl-tag__icon-close sc-ecl-tag-ec wt-icon--placeholder wt-icon-phosphor--x"></span>
       </ecl-icon>
     </span>
   </button>
+</ecl-tag>
+`;
+
+exports[`ecl-tag renders correctly with an icon 1`] = `
+<ecl-tag external="" icon="eu" url="/example.html" variant="link">
+  <!---->
+  <a class="ecl-tag ecl-tag--link" href="/example.html">
+    <ecl-icon style-class="ecl-tag__icon ecl-tag__icon--before sc-ecl-tag-ec">
+      <span class="ecl-icon ecl-icon--xs ecl-tag__icon ecl-tag__icon--before sc-ecl-tag-ec wt-icon--placeholder wt-icon-flags--eu"></span>
+    </ecl-icon>
+    <span class="ecl-tag__label">
+      An ECL tag with an icon
+    </span>
+    <ecl-icon style-class="ecl-tag__icon ecl-tag__icon--external sc-ecl-tag-ec">
+      <span class="ecl-icon ecl-icon--2xs ecl-tag__icon ecl-tag__icon--external sc-ecl-tag-ec wt-icon--placeholder wt-icon-phosphor--arrow-square-out"></span>
+    </ecl-icon>
+  </a>
 </ecl-tag>
 `;
 
@@ -69,9 +96,11 @@ exports[`ecl-tag renders correctly with external 1`] = `
 <ecl-tag external="" url="/example.html" variant="link">
   <!---->
   <a class="ecl-tag ecl-tag--link" href="/example.html">
-    An external link ECL tag
+    <span class="ecl-tag__label">
+      An external link ECL tag
+    </span>
     <ecl-icon style-class="ecl-tag__icon ecl-tag__icon--external sc-ecl-tag-ec">
-      <span class="ecl-icon ecl-icon--2xs ecl-tag__icon ecl-tag__icon--external sc-ecl-tag-ec wt-icon--external wt-icon--placeholder"></span>
+      <span class="ecl-icon ecl-icon--2xs ecl-tag__icon ecl-tag__icon--external sc-ecl-tag-ec wt-icon--placeholder wt-icon-phosphor--arrow-square-out"></span>
     </ecl-icon>
   </a>
 </ecl-tag>
@@ -81,10 +110,12 @@ exports[`ecl-tag renders correctly with no-wrap 1`] = `
 <ecl-tag no-wrap="" variant="removable">
   <!---->
   <button class="ecl-tag ecl-tag--nowrap ecl-tag--removable" type="button">
-    A no wrap ECL tag
+    <span class="ecl-tag__label">
+      A no wrap ECL tag
+    </span>
     <span class="ecl-tag__icon">
       <ecl-icon style-class="ecl-tag__icon-close sc-ecl-tag-ec">
-        <span class="ecl-icon ecl-icon--xs ecl-tag__icon-close sc-ecl-tag-ec wt-icon--close-outline wt-icon--placeholder"></span>
+        <span class="ecl-icon ecl-icon--xs ecl-tag__icon-close sc-ecl-tag-ec wt-icon--placeholder wt-icon-phosphor--x"></span>
       </ecl-icon>
     </span>
   </button>

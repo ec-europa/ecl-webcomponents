@@ -1,4 +1,4 @@
-import iconsAllEc from '@ecl/resources-icons/list-phosphor.json';
+import iconsAll from '@ecl/resources-icons/list-phosphor.json';
 
 export default {
   title: 'Components/icon',
@@ -36,7 +36,7 @@ Icon.argTypes = {
   color_mode: { table: { disable: true }},
   icon: {
     type: { name: 'select' },
-    options: iconsAllEc,
+    options: iconsAll,
     description: "Add an icon",
   },
   size: {

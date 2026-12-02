@@ -2574,6 +2574,9 @@ importers:
       '@ecl/mixins-color':
         specifier: 5.5.0
         version: 5.5.0
+      '@ecl/resources-icons':
+        specifier: 5.5.0
+        version: 5.5.0
       '@ecl/tag':
         specifier: 5.5.0
         version: 5.5.0

@@ -18,6 +18,7 @@
     "@ecl/theme-ec": "5.5.0",
     "@ecl/theme-eu": "5.5.0",
     "@ecl/mixins-color": "5.5.0",
+    "@ecl/resources-icons": "5.5.0",
     "cross-env": "10.1.0"
   },
   "dependencies": {

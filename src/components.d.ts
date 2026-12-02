@@ -984,6 +984,10 @@ export namespace Components {
         "thumbZoom": boolean;
         "thumbnail": string;
         /**
+          * @default false
+         */
+        "titleAlwaysVisible": boolean;
+        /**
           * @default 'image'
          */
         "type": string;
@@ -2738,6 +2742,11 @@ export namespace Components {
           * @default false
          */
         "external": boolean;
+        "icon": string;
+        /**
+          * @default 'flags'
+         */
+        "iconFamily": string;
         /**
           * @default false
          */
@@ -4777,6 +4786,10 @@ declare namespace LocalJSX {
         "thumbZoom"?: boolean;
         "thumbnail"?: string;
         /**
+          * @default false
+         */
+        "titleAlwaysVisible"?: boolean;
+        /**
           * @default 'image'
          */
         "type"?: string;
@@ -6543,6 +6556,11 @@ declare namespace LocalJSX {
           * @default false
          */
         "external"?: boolean;
+        "icon"?: string;
+        /**
+          * @default 'flags'
+         */
+        "iconFamily"?: string;
         /**
           * @default false
          */
@@ -7210,6 +7228,7 @@ declare namespace LocalJSX {
         "ariaLabel": string;
         "publicationDate": string;
         "videoLength": string;
+        "titleAlwaysVisible": boolean;
         "itemTitle": string;
         "meta": string;
         "type": string;
@@ -7961,7 +7980,9 @@ declare namespace LocalJSX {
         "external": boolean;
         "colorMode": string;
         "variant": string;
+        "iconFamily": string;
         "url": string;
+        "icon": string;
         "noWrap": boolean;
     }
     interface EclTagSetAttributes {
