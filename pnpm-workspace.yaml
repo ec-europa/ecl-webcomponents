@@ -31,12 +31,14 @@ allowBuilds:
   puppeteer: true
 minimumReleaseAgeExclude:
   - '@puppeteer/browsers@3.2.7'
-  - '@storybook/addon-docs@10.6.7'
-  - '@storybook/builder-vite@10.6.7'
-  - '@storybook/html-vite@10.6.7'
-  - '@storybook/html@10.6.7'
+  - '@storybook/addon-docs@10.6.7 || 11.0.0'
+  - '@storybook/builder-vite@10.6.7 || 11.0.0'
+  - '@storybook/html-vite@10.6.7 || 11.0.0'
+  - '@storybook/html@10.6.7 || 11.0.0'
   - puppeteer-core@25.17.0 || 25.18.1
   - puppeteer@25.17.0 || 25.18.1
   - vite@8.3.8
   - vue-router@5.5.0
   - '@stencil/core@4.45.4'
+  - '@storybook/addon-links@11.0.0'
+  - storybook@11.0.0
