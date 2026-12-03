@@ -1926,6 +1926,8 @@ export namespace Components {
          */
         "itemId": string;
         "mainIcon": string;
+        "microTitleAnswer": string;
+        "microTitleQuestion": string;
         "options": string;
         "question": string;
         "quizName": string;
@@ -5748,6 +5750,8 @@ declare namespace LocalJSX {
          */
         "itemId"?: string;
         "mainIcon"?: string;
+        "microTitleAnswer"?: string;
+        "microTitleQuestion"?: string;
         "options"?: string;
         "question"?: string;
         "quizName"?: string;
@@ -7682,12 +7686,14 @@ declare namespace LocalJSX {
         "flipText": string;
         "backText": string;
         "question": string;
+        "microTitleQuestion": string;
         "quizName": string;
         "image": string;
         "imageAlt": string;
         "imageDisplay": string;
         "mainIcon": string;
         "answer": string;
+        "microTitleAnswer": string;
         "answerTitle": string;
         "itemId": string;
         "options": string;
