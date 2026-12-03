@@ -1,4 +1,4 @@
-import { Component, Prop, h } from '@stencil/core';
+import { Component, Prop, h, Fragment, Element } from '@stencil/core';
 
 @Component({
   tag: 'ecl-highlighted-search',
@@ -10,6 +10,7 @@ import { Component, Prop, h } from '@stencil/core';
   scoped: true,
 })
 export class EclHighlightedSearch {
+  @Element() el: HTMLElement;
   @Prop({ mutable: true }) theme: string;
   @Prop() styleClass: string = '';
   @Prop() colorMode: string = '';
@@ -17,6 +18,9 @@ export class EclHighlightedSearch {
   @Prop() elTitle: string = '';
   @Prop() helperText: string = '';
   @Prop() submitLabel: string = '';
+  @Prop() backgroundColor: string = 'dark';
+  @Prop() fullWidth: boolean = false;
+  @Prop() horizontalAlignment: string = 'center';
   @Prop() suggestionLabel: string = '';
   @Prop() hasDescription: boolean = false;
   @Prop() inputId: string = `${this.elId}-input`;
@@ -24,6 +28,7 @@ export class EclHighlightedSearch {
   @Prop() inputAttrs: string = '';
   @Prop() formAttrs: string = '';
   @Prop() inputName: string = 'highlighted-search-input-name';
+  @Prop() hasSelect: boolean = false;
 
   getClass(): string {
     const styleClasses = [
@@ -35,6 +40,18 @@ export class EclHighlightedSearch {
       styleClasses.push(`ecl-color-mode--${this.colorMode}`);
     }
 
+    if (this.horizontalAlignment !== 'center') {
+      styleClasses.push(`ecl-highlighted-search--h${this.horizontalAlignment}`);
+    }
+
+    if (this.fullWidth) {
+      styleClasses.push('ecl-highlighted-search--full-width');
+    }
+
+    if (this.backgroundColor) {
+      styleClasses.push(`ecl-highlighted-search--${this.backgroundColor}`);
+    }
+
     return styleClasses.filter(Boolean).join(' ');
   }
 
@@ -42,66 +59,95 @@ export class EclHighlightedSearch {
     this.theme = document.documentElement.getAttribute('data-ecl-theme') ?? (this.theme || 'ec');
   }
 
+  componentDidLoad() {
+    const formLabel = this.el.querySelectorAll('.ecl-form-label');
+    const selectContainer = this.el.querySelector('.ecl-select__container');
+    const selectMultiple = this.el.querySelector('.ecl-select__multiple');
+    if (formLabel) {
+      formLabel.forEach((label) => {
+        label.classList.add(`sc-ecl-highlighted-search-${this.theme}`);
+      });
+    }
+    if (selectContainer) {
+      selectContainer.classList.add(`sc-ecl-highlighted-search-${this.theme}`);
+    }
+    if (selectMultiple) {
+      selectMultiple.classList.add(`sc-ecl-highlighted-search-${this.theme}`);
+    }
+  }
+
   render() {
     const formAttributes = this.formAttrs ? JSON.parse(this.formAttrs) : {};
-
-    return (
-      <div
-        class={this.getClass()}
-        id={this.elId}
-      >
+    const content = (
+      <Fragment>
         <div class="ecl-highlighted-search__content">
-        {this.elTitle &&
-          <div
-            class="ecl-highlighted-search__title"
-            id={`${this.elId}-title`}
-          >
-            {this.elTitle}
+          <div class="ecl-highlighted-search__info">
+          {this.elTitle &&
+            <div
+              class="ecl-highlighted-search__title"
+              id={`${this.elId}-title`}
+            >
+              {this.elTitle}
+            </div>
+          }
+          { this.hasDescription &&
+            <div class="ecl-highlighted-search__description ecl-content-color">
+              <slot></slot>
+            </div>
+          }
           </div>
-        }
-        { this.hasDescription &&
-          <div class="ecl-highlighted-search__description ecl-content-color">
-            <slot></slot>
-          </div>
-        }
           <form
             class="ecl-highlighted-search__form"
             role="search"
             {...formAttributes}
           >
             <div class="ecl-highlighted-search__form-content">
-              <ecl-icon
-                icon="magnifying-glass"
-                family="phosphor"
-                size="m"
-                style-class={`ecl-highlighted-search__form-icon sc-ecl-highlighted-search-${this.theme}`}
-              ></ecl-icon>
-              <ecl-form-group
-                label={this.inputLabel}
-                hide-label
-                style-class={`ecl-highlighted-search__form-group sc-ecl-highlighted-search-${this.theme}`}
+              <div
+                class="ecl-highlighted-search__fields"
+                style={this.hasSelect ? {
+                  '--ecl-highlighted-search-columns': 'minmax(0, 2fr) minmax(0, 1fr)'
+                } : {}}
               >
-                <ecl-input
-                  type="search"
-                  width="l"
-                  input-id={this.inputId}
-                  input-attrs={this.inputAttrs}
-                  name={this.inputName}
-                  input-class={`ecl-highlighted-search__form-input sc-ecl-highlighted-search-${this.theme}`}
-                ></ecl-input>
-                <ecl-button
-                  variant="primary"
-                  button-style="highlight"
-                  type="submit"
-                  size="m"
-                  style-class={`ecl-highlighted-search__form-button sc-ecl-highlighted-search-${this.theme}`}
-                >
-                  {this.submitLabel}
-                </ecl-button>
-              </ecl-form-group>
-            </div>
-            <div class="ecl-highlighted-search__form-helper">
-              {this.helperText}
+                <div class="ecl-highlighted-search__field ecl-highlighted-search__field--text">
+                  <ecl-icon
+                    icon="magnifying-glass"
+                    family="phosphor"
+                    size="m"
+                    style-class={`ecl-highlighted-search__form-icon sc-ecl-highlighted-search-${this.theme}`}
+                  ></ecl-icon>
+                  <ecl-form-group
+                    label={this.inputLabel}
+                    helper-text={this.helperText}
+                    helper-class={`sc-ecl-highlighted-search-${this.theme}`}
+                    label-class={`sc-ecl-highlighted-search-${this.theme}`}
+                    style-class={`ecl-highlighted-search__form-group sc-ecl-highlighted-search-${this.theme}`}
+                  >
+                    <ecl-input
+                      type="search"
+                      width="l"
+                      input-id={this.inputId}
+                      input-attrs={this.inputAttrs}
+                      name={this.inputName}
+                      style-class={`sc-ecl-highlighted-search-${this.theme}`}
+                      input-class={`ecl-highlighted-search__form-input sc-ecl-highlighted-search-${this.theme}`}
+                    ></ecl-input>
+                  </ecl-form-group>
+                </div>
+                { this.hasSelect && (
+                  <div class="ecl-highlighted-search__field ecl-highlighted-search__field--select">
+                    <slot name="highlighted-search-select"></slot>
+                  </div>
+                )}
+              </div>
+              <ecl-button
+                variant="primary"
+                button-style="highlight"
+                type="submit"
+                size="m"
+                style-class={`ecl-highlighted-search__form-button sc-ecl-highlighted-search-${this.theme}`}
+              >
+                {this.submitLabel}
+              </ecl-button>
             </div>
           </form>
           <div class="ecl-highlighted-search__suggestion">
@@ -113,6 +159,21 @@ export class EclHighlightedSearch {
             </ecl-tag-set>
           </div>
         </div>
+      </Fragment>
+    );
+
+    return (
+      <div
+        class={this.getClass()}
+        id={this.elId}
+      >
+      { this.fullWidth ? (
+        <ecl-grid container>
+          {content}
+        </ecl-grid>
+      ) : (
+        content
+      )}
       </div>
     );
   }

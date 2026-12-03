@@ -504,6 +504,7 @@ export const EclFormGroup: StencilVueComponent<JSX.EclFormGroup> = /*@__PURE__*/
   'tag',
   'name',
   'invalidIcon',
+  'helperClass',
   'labelClass'
 ]);
 
@@ -593,13 +594,17 @@ export const EclHighlightedSearch: StencilVueComponent<JSX.EclHighlightedSearch>
   'elTitle',
   'helperText',
   'submitLabel',
+  'backgroundColor',
+  'fullWidth',
+  'horizontalAlignment',
   'suggestionLabel',
   'hasDescription',
   'inputId',
   'inputLabel',
   'inputAttrs',
   'formAttrs',
-  'inputName'
+  'inputName',
+  'hasSelect'
 ]);
 
 

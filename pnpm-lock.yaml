@@ -1448,6 +1448,9 @@ importers:
       '@ecl/web-components-form-group':
         specifier: 0.32.0
         version: link:../ecl-form-group
+      '@ecl/web-components-grid':
+        specifier: 0.32.0
+        version: link:../ecl-grid
       '@ecl/web-components-input':
         specifier: 0.32.0
         version: link:../ecl-input

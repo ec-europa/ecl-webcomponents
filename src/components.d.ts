@@ -858,6 +858,7 @@ export namespace Components {
         "theme": string;
     }
     interface EclFormGroup {
+        "helperClass": string;
         "helperId": string;
         "helperText": string;
         /**
@@ -1058,6 +1059,10 @@ export namespace Components {
     }
     interface EclHighlightedSearch {
         /**
+          * @default 'dark'
+         */
+        "backgroundColor": string;
+        /**
           * @default ''
          */
         "colorMode": string;
@@ -1076,11 +1081,23 @@ export namespace Components {
         /**
           * @default false
          */
+        "fullWidth": boolean;
+        /**
+          * @default false
+         */
         "hasDescription": boolean;
+        /**
+          * @default false
+         */
+        "hasSelect": boolean;
         /**
           * @default ''
          */
         "helperText": string;
+        /**
+          * @default 'center'
+         */
+        "horizontalAlignment": string;
         /**
           * @default ''
          */
@@ -4660,6 +4677,7 @@ declare namespace LocalJSX {
         "theme"?: string;
     }
     interface EclFormGroup {
+        "helperClass"?: string;
         "helperId"?: string;
         "helperText"?: string;
         /**
@@ -4860,6 +4878,10 @@ declare namespace LocalJSX {
     }
     interface EclHighlightedSearch {
         /**
+          * @default 'dark'
+         */
+        "backgroundColor"?: string;
+        /**
           * @default ''
          */
         "colorMode"?: string;
@@ -4878,11 +4900,23 @@ declare namespace LocalJSX {
         /**
           * @default false
          */
+        "fullWidth"?: boolean;
+        /**
+          * @default false
+         */
         "hasDescription"?: boolean;
+        /**
+          * @default false
+         */
+        "hasSelect"?: boolean;
         /**
           * @default ''
          */
         "helperText"?: string;
+        /**
+          * @default 'center'
+         */
+        "horizontalAlignment"?: string;
         /**
           * @default ''
          */
@@ -7183,6 +7217,7 @@ declare namespace LocalJSX {
         "tag": string;
         "name": string;
         "invalidIcon": string;
+        "helperClass": string;
         "labelClass": string;
     }
     interface EclGalleryAttributes {
@@ -7262,6 +7297,9 @@ declare namespace LocalJSX {
         "elTitle": string;
         "helperText": string;
         "submitLabel": string;
+        "backgroundColor": string;
+        "fullWidth": boolean;
+        "horizontalAlignment": string;
         "suggestionLabel": string;
         "hasDescription": boolean;
         "inputId": string;
@@ -7269,6 +7307,7 @@ declare namespace LocalJSX {
         "inputAttrs": string;
         "formAttrs": string;
         "inputName": string;
+        "hasSelect": boolean;
     }
     interface EclIconAttributes {
         "styleClass": string;

@@ -14,7 +14,8 @@
     },
     "dependencies": {
         "@ecl/web-components-form-group": "0.32.0",
-        "@ecl/web-components-input": "0.32.0"
+        "@ecl/web-components-input": "0.32.0",
+        "@ecl/web-components-grid": "0.32.0"
     },
     "devDependencies": {
         "@ecl/builder": "5.5.0",
