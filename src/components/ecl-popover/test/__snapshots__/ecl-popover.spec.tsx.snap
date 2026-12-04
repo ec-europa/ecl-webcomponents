@@ -4,18 +4,12 @@ exports[`ecl-popover renders 1`] = `
 <ecl-popover close="" icon="share" item-id="popover-example" toggle-label="Popover">
   <!---->
   <div class="ecl-popover" data-ecl-auto-initialized="true">
-    <ecl-link aria-controls="popover-example" aria-expanded="false" data-ecl-popover-toggle="data-ecl-popover-toggle" style-class="sc-ecl-link-ec sc-ecl-popover-ec ecl-popover__toggle">
-      <!---->
-      <a aria-controls="popover-example" aria-expanded="false" class="ecl-link ecl-link--icon ecl-link--icon-after ecl-link--standalone ecl-popover__toggle sc-ecl-link-ec sc-ecl-popover-ec" data-ecl-popover-toggle>
-        <span class="ecl-link__label">
-          Popover
-        </span>
-        <slot-fb hidden="" name="icon-after"></slot-fb>
-        <ecl-icon class="ecl-link__icon" slot="icon-after" style-class="ecl-link__icon--before">
-          <span class="ecl-icon ecl-icon--fluid ecl-link__icon--before wt-icon--placeholder wt-icon--share"></span>
-        </ecl-icon>
-      </a>
-    </ecl-link>
+    <ecl-button aria-controls="popover-example" aria-expanded="false" data-ecl-popover-toggle="data-ecl-popover-toggle" style-class="ecl-popover__toggle sc-ecl-popover-ec sc-ecl-link-ec " variant="tertiary">
+      Popover
+      <ecl-icon slot="icon-after" style-class="ecl-link__icon--before">
+        <span class="ecl-icon ecl-icon--fluid ecl-link__icon--before wt-icon--placeholder wt-icon--share"></span>
+      </ecl-icon>
+    </ecl-button>
     <div class="ecl-popover__container" hidden="" id="popover-example">
       <div class="ecl-popover__scrollable">
         <ecl-button buttonstyle="neutral" data-ecl-popover-close hide-label="" size="m" style-class="sc-ecl-popover-ec ecl-popover__close" type="button" variant="tertiary">
