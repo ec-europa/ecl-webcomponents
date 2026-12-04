@@ -529,7 +529,15 @@ export namespace Components {
           * @default false
          */
         "collapsible": boolean;
+        /**
+          * @default false
+         */
+        "hasPopover": boolean;
         "items": string;
+        /**
+          * @default 'Show more items'
+         */
+        "popoverLabel": string;
         /**
           * @default ''
          */
@@ -539,6 +547,10 @@ export namespace Components {
           * @default 'text'
          */
         "type": string;
+        /**
+          * @default false
+         */
+        "withPopover": boolean;
     }
     interface EclDescriptionListTerm {
         /**
@@ -1858,13 +1870,21 @@ export namespace Components {
          */
         "indicator": boolean;
         "indicatorValue": number;
+        /**
+          * @default `ecl-popover-${Math.random().toString(36).slice(2, 10)}`
+         */
         "itemId": string;
+        /**
+          * @default false
+         */
+        "link": boolean;
         /**
           * @default false
          */
         "noScript": boolean;
         "styleClass": string;
         "theme": string;
+        "toggleClass": string;
         "toggleLabel": string;
     }
     interface EclQuiz {
@@ -4350,7 +4370,15 @@ declare namespace LocalJSX {
           * @default false
          */
         "collapsible"?: boolean;
+        /**
+          * @default false
+         */
+        "hasPopover"?: boolean;
         "items"?: string;
+        /**
+          * @default 'Show more items'
+         */
+        "popoverLabel"?: string;
         /**
           * @default ''
          */
@@ -4360,6 +4388,10 @@ declare namespace LocalJSX {
           * @default 'text'
          */
         "type"?: string;
+        /**
+          * @default false
+         */
+        "withPopover"?: boolean;
     }
     interface EclDescriptionListTerm {
         /**
@@ -5682,13 +5714,21 @@ declare namespace LocalJSX {
          */
         "indicator"?: boolean;
         "indicatorValue"?: number;
+        /**
+          * @default `ecl-popover-${Math.random().toString(36).slice(2, 10)}`
+         */
         "itemId"?: string;
+        /**
+          * @default false
+         */
+        "link"?: boolean;
         /**
           * @default false
          */
         "noScript"?: boolean;
         "styleClass"?: string;
         "theme"?: string;
+        "toggleClass"?: string;
         "toggleLabel"?: string;
     }
     interface EclQuiz {
@@ -7034,6 +7074,9 @@ declare namespace LocalJSX {
         "theme": string;
         "items": string;
         "collapsible": boolean;
+        "withPopover": boolean;
+        "hasPopover": boolean;
+        "popoverLabel": string;
     }
     interface EclDescriptionListTermAttributes {
         "styleClass": string;
@@ -7660,7 +7703,9 @@ declare namespace LocalJSX {
         "noScript": boolean;
         "itemId": string;
         "toggleLabel": string;
+        "toggleClass": string;
         "close": boolean;
+        "link": boolean;
         "icon": string;
         "indicator": boolean;
         "indicatorValue": number;

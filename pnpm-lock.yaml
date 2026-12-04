@@ -1094,6 +1094,13 @@ importers:
         version: 10.1.0
 
   src/components/ecl-description-list:
+    dependencies:
+      '@ecl/web-components-popover':
+        specifier: 0.32.0
+        version: link:../ecl-popover
+      '@ecl/web-components-tag':
+        specifier: 0.32.0
+        version: link:../ecl-tag
     devDependencies:
       '@ecl/builder':
         specifier: 5.5.0

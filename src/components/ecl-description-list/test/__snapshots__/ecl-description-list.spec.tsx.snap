@@ -1,17 +1,17 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`ecl-description-list renders 1`] = `
-<ecl-description-list theme="ec" variant="vertical">
+<ecl-description-list variant="vertical">
   <!---->
   <div class="ecl-description-list ecl-description-list--vertical">
     <dl class="ecl-description-list__content">
-      <ecl-description-list-term theme="ec">
+      <ecl-description-list-term>
         <!---->
         <dt class="ecl-description-list__term is-first sc-ecl-description-list-ec">
           Standard text
         </dt>
       </ecl-description-list-term>
-      <ecl-description-list-definition theme="ec" type="text">
+      <ecl-description-list-definition type="text">
         <!---->
         <dd class="ecl-description-list__definition ecl-description-list__definition--text sc-ecl-description-list-ec">
           <ul class="ecl-description-list__definition-list sc-ecl-description-list-ec">
@@ -23,13 +23,13 @@ exports[`ecl-description-list renders 1`] = `
           </ul>
         </dd>
       </ecl-description-list-definition>
-      <ecl-description-list-term theme="ec">
+      <ecl-description-list-term>
         <!---->
         <dt class="ecl-description-list__term sc-ecl-description-list-ec">
           Standalone links
         </dt>
       </ecl-description-list-term>
-      <ecl-description-list-definition items="[{&quot;label&quot;: &quot;Lorem ipsum dolor sit amet&quot;, &quot;path&quot;: &quot;/example.html&quot;, &quot;icon&quot;: &quot;copy&quot;},{&quot;label&quot;: &quot;Lorem ipsum dolor sit amet&quot;, &quot;path&quot;: &quot;/example.html&quot;, &quot;icon&quot;: &quot;download&quot;}]" theme="ec" type="link">
+      <ecl-description-list-definition items="[{&quot;label&quot;: &quot;Lorem ipsum dolor sit amet&quot;, &quot;path&quot;: &quot;/example.html&quot;, &quot;icon&quot;: &quot;copy&quot;},{&quot;label&quot;: &quot;Lorem ipsum dolor sit amet&quot;, &quot;path&quot;: &quot;/example.html&quot;, &quot;icon&quot;: &quot;download&quot;}]" type="link">
         <!---->
         <dd class="ecl-description-list__definition ecl-description-list__definition--link sc-ecl-description-list-ec">
           <ul class="ecl-description-list__definition-list sc-ecl-description-list-ec">
@@ -46,13 +46,13 @@ exports[`ecl-description-list renders 1`] = `
           </ul>
         </dd>
       </ecl-description-list-definition>
-      <ecl-description-list-term theme="ec">
+      <ecl-description-list-term>
         <!---->
         <dt class="ecl-description-list__term sc-ecl-description-list-ec">
           Links inline
         </dt>
       </ecl-description-list-term>
-      <ecl-description-list-definition items="[{&quot;label&quot;: &quot;Lorem ipsum dolor sit amet&quot;, &quot;path&quot;: &quot;/example.html&quot;},{&quot;label&quot;: &quot;Lorem ipsum dolor sit amet&quot;, &quot;path&quot;: &quot;/example.html&quot;}]" theme="ec" type="inline">
+      <ecl-description-list-definition items="[{&quot;label&quot;: &quot;Lorem ipsum dolor sit amet&quot;, &quot;path&quot;: &quot;/example.html&quot;},{&quot;label&quot;: &quot;Lorem ipsum dolor sit amet&quot;, &quot;path&quot;: &quot;/example.html&quot;}]" type="inline">
         <!---->
         <dd class="ecl-description-list__definition ecl-description-list__definition--inline sc-ecl-description-list-ec">
           <ul class="ecl-description-list__definition-list sc-ecl-description-list-ec">
@@ -75,30 +75,40 @@ exports[`ecl-description-list renders 1`] = `
           Tag list
         </dt>
       </ecl-description-list-term>
-      <ecl-description-list-definition items="[{&quot;label&quot;: &quot;Link tag&quot;, &quot;url&quot;: &quot;/example.html&quot;},{&quot;label&quot;: &quot;Long link tag&quot;, &quot;url&quot;: &quot;/example.html&quot;}]" type="tag">
+      <ecl-description-list-definition collapsible="" items="[{&quot;label&quot;: &quot;Link tag&quot;, &quot;url&quot;: &quot;/example.html&quot;},{&quot;label&quot;: &quot;Long link tag&quot;, &quot;url&quot;: &quot;/example.html&quot;}]" type="tag" with-popover="">
         <!---->
         <dd class="ecl-description-list__definition ecl-description-list__definition--tag sc-ecl-description-list-ec">
-          <ul class="ecl-description-list__definition-list sc-ecl-description-list-ec">
+          <ul class="ecl-description-list__definition-list sc-ecl-description-list-ec" data-ecl-description-list-collapsible data-ecl-description-list-has-popover>
             <li class="ecl-description-list__definition-item sc-ecl-description-list-ec">
-              <ecl-tag url="/example.html" variant="link">
-                Link tag
+              <ecl-tag>
+                <!---->
+                <a class="ecl-tag ecl-tag--link" href="/example.html">
+                  <span class="ecl-tag__label">
+                    Link tag
+                  </span>
+                </a>
               </ecl-tag>
             </li>
             <li class="ecl-description-list__definition-item sc-ecl-description-list-ec">
-              <ecl-tag url="/example.html" variant="link">
-                Long link tag
+              <ecl-tag>
+                <!---->
+                <a class="ecl-tag ecl-tag--link" href="/example.html">
+                  <span class="ecl-tag__label">
+                    Long link tag
+                  </span>
+                </a>
               </ecl-tag>
             </li>
           </ul>
         </dd>
       </ecl-description-list-definition>
-      <ecl-description-list-term theme="ec">
+      <ecl-description-list-term>
         <!---->
         <dt class="ecl-description-list__term sc-ecl-description-list-ec">
           Taxonomy list
         </dt>
       </ecl-description-list-term>
-      <ecl-description-list-definition items="[&quot;Taxonomy item 1&quot;, {&quot;label&quot;: &quot;Taxonomy item 2&quot;, &quot;path&quot;: &quot;/example.html&quot;}, &quot;Taxonomy item 3&quot;]" theme="ec" type="taxonomy">
+      <ecl-description-list-definition items="[&quot;Taxonomy item 1&quot;, {&quot;label&quot;: &quot;Taxonomy item 2&quot;, &quot;path&quot;: &quot;/example.html&quot;}, &quot;Taxonomy item 3&quot;]" type="taxonomy">
         <!---->
         <dd class="ecl-description-list__definition ecl-description-list__definition--taxonomy sc-ecl-description-list-ec">
           <ul class="ecl-description-list__definition-list sc-ecl-description-list-ec">

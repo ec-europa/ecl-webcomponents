@@ -288,7 +288,10 @@ export const EclDescriptionListDefinition: StencilVueComponent<JSX.EclDescriptio
   'styleClass',
   'theme',
   'items',
-  'collapsible'
+  'collapsible',
+  'withPopover',
+  'hasPopover',
+  'popoverLabel'
 ]);
 
 
@@ -1022,7 +1025,9 @@ export const EclPopover: StencilVueComponent<JSX.EclPopover> = /*@__PURE__*/ def
   'noScript',
   'itemId',
   'toggleLabel',
+  'toggleClass',
   'close',
+  'link',
   'icon',
   'indicator',
   'indicatorValue'
