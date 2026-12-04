@@ -31,5 +31,15 @@ module.exports = {
         minify: true,
       },
     },
+    {
+      entry: path.resolve(__dirname, 'src/styles/ecl-description-list-definition.scss'),
+      dest: path.resolve(outputFolder, 'styles/ecl-description-list-definition.css'),
+      options: {
+        banner,
+        includePaths,
+        sourceMap: false,
+        minify: true,
+      },
+    },
   ],
 };

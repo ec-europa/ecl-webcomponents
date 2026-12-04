@@ -54,7 +54,7 @@ export class EclCategoryFilterItem {
       elAttrs['aria-expanded'] = "false";
     }
     if (this.current) {
-      elAttrs['aria-current'] = "true";
+      elAttrs['data-current'] = "true";
     }
 
     return (

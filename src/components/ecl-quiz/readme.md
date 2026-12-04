@@ -22,6 +22,8 @@
 | `incorrectLabel`       | `incorrect-label`        |             | `string` | `''`                                                             |
 | `itemId`               | `item-id`                |             | `string` | `` `ecl-quiz-item-${Math.random().toString(36).substr(2, 9)}` `` |
 | `mainIcon`             | `main-icon`              |             | `string` | `undefined`                                                      |
+| `microTitleAnswer`     | `micro-title-answer`     |             | `string` | `undefined`                                                      |
+| `microTitleQuestion`   | `micro-title-question`   |             | `string` | `undefined`                                                      |
 | `options`              | `options`                |             | `string` | `undefined`                                                      |
 | `question`             | `question`               |             | `string` | `undefined`                                                      |
 | `quizName`             | `quiz-name`              |             | `string` | `undefined`                                                      |

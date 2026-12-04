@@ -7,17 +7,19 @@
 
 ## Properties
 
-| Property         | Attribute         | Description | Type      | Default     |
-| ---------------- | ----------------- | ----------- | --------- | ----------- |
-| `close`          | `close`           |             | `boolean` | `false`     |
-| `icon`           | `icon`            |             | `string`  | `undefined` |
-| `indicator`      | `indicator`       |             | `boolean` | `false`     |
-| `indicatorValue` | `indicator-value` |             | `number`  | `undefined` |
-| `itemId`         | `item-id`         |             | `string`  | `undefined` |
-| `noScript`       | `no-script`       |             | `boolean` | `false`     |
-| `styleClass`     | `style-class`     |             | `string`  | `undefined` |
-| `theme`          | `theme`           |             | `string`  | `undefined` |
-| `toggleLabel`    | `toggle-label`    |             | `string`  | `undefined` |
+| Property         | Attribute         | Description | Type      | Default                                                        |
+| ---------------- | ----------------- | ----------- | --------- | -------------------------------------------------------------- |
+| `close`          | `close`           |             | `boolean` | `false`                                                        |
+| `icon`           | `icon`            |             | `string`  | `undefined`                                                    |
+| `indicator`      | `indicator`       |             | `boolean` | `false`                                                        |
+| `indicatorValue` | `indicator-value` |             | `number`  | `undefined`                                                    |
+| `itemId`         | `item-id`         |             | `string`  | `` `ecl-popover-${Math.random().toString(36).slice(2, 10)}` `` |
+| `link`           | `link`            |             | `boolean` | `false`                                                        |
+| `noScript`       | `no-script`       |             | `boolean` | `false`                                                        |
+| `styleClass`     | `style-class`     |             | `string`  | `undefined`                                                    |
+| `theme`          | `theme`           |             | `string`  | `undefined`                                                    |
+| `toggleClass`    | `toggle-class`    |             | `string`  | `undefined`                                                    |
+| `toggleLabel`    | `toggle-label`    |             | `string`  | `undefined`                                                    |
 
 
 ## Slots
@@ -28,6 +30,10 @@
 
 
 ## Dependencies
+
+### Used by
+
+ - [ecl-description-list-definition](../ecl-description-list)
 
 ### Depends on
 
@@ -44,6 +50,7 @@ graph TD;
   ecl-link --> ecl-icon
   ecl-link --> ecl-indicator
   ecl-button --> ecl-indicator
+  ecl-description-list-definition --> ecl-popover
   style ecl-popover fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

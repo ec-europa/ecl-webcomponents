@@ -42,13 +42,10 @@
 
 ### Used by
 
- - [ecl-animated-numbers](../ecl-animated-numbers)
- - [ecl-animated-numbers-item](../ecl-animated-numbers)
  - [ecl-banner](../ecl-banner)
  - [ecl-breadcrumb-item](../ecl-breadcrumb)
  - [ecl-description-list-definition](../ecl-description-list)
  - [ecl-fact-figures](../ecl-fact-figures)
- - [ecl-fact-figures-item](../ecl-fact-figures)
  - [ecl-featured-item](../ecl-featured-item)
  - [ecl-file](../ecl-file)
  - [ecl-file-translations-item](../ecl-file)
@@ -66,6 +63,7 @@
  - [ecl-popover](../ecl-popover)
  - [ecl-site-header](../ecl-site-header)
  - [ecl-social-media-follow-item](../ecl-social-media-follow)
+ - [ecl-source-item](../ecl-source)
  - [ecl-splash-page](../ecl-splash-page)
  - [ecl-story-card-item](../ecl-story-card)
  - [ecl-tabs-item](../ecl-tabs)
@@ -81,13 +79,10 @@
 graph TD;
   ecl-link --> ecl-icon
   ecl-link --> ecl-indicator
-  ecl-animated-numbers --> ecl-link
-  ecl-animated-numbers-item --> ecl-link
   ecl-banner --> ecl-link
   ecl-breadcrumb-item --> ecl-link
   ecl-description-list-definition --> ecl-link
   ecl-fact-figures --> ecl-link
-  ecl-fact-figures-item --> ecl-link
   ecl-featured-item --> ecl-link
   ecl-file --> ecl-link
   ecl-file-translations-item --> ecl-link
@@ -105,6 +100,7 @@ graph TD;
   ecl-popover --> ecl-link
   ecl-site-header --> ecl-link
   ecl-social-media-follow-item --> ecl-link
+  ecl-source-item --> ecl-link
   ecl-splash-page --> ecl-link
   ecl-story-card-item --> ecl-link
   ecl-tabs-item --> ecl-link

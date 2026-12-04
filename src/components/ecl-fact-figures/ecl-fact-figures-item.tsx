@@ -18,8 +18,6 @@ export class EclFactFiguresItem {
   @Prop() value: string;
   @Prop() itemTitle: string;
   @Prop() iconTransform: string;
-  @Prop() sources: string = '';
-  @Prop() sourcesLabel: string = '';
 
   getClass(): string {
    const styleClasses = [
@@ -48,16 +46,16 @@ export class EclFactFiguresItem {
   }
 
   render() {
-    const sourcesArray = this.sources ? JSON.parse(this.sources) : '';
-
     return (
       <div class={this.getClass()}>
-        <ecl-icon
-          icon={this.icon}
-          size={this.iconSize || 'l'}
-          rotate={this.iconTransform}
-          style-class={`ecl-fact-figures__icon sc-ecl-fact-figures-${this.theme}`}
-        ></ecl-icon>
+        <div class="ecl-fact-figures__icon-wrapper">
+          <ecl-icon
+            icon={this.icon}
+            size={this.iconSize || 'l'}
+            rotate={this.iconTransform}
+            style-class={`ecl-fact-figures__icon sc-ecl-fact-figures-${this.theme}`}
+          ></ecl-icon>
+        </div>
       { this.value && (
         <div class={`ecl-fact-figures__value sc-ecl-fact-figures-${this.theme}`}>{this.value}
         { this.itemTitle && (
@@ -71,34 +69,7 @@ export class EclFactFiguresItem {
         <div class={`ecl-fact-figures__description sc-ecl-fact-figures-${this.theme}`}>
           <slot></slot>
         </div>
-        { this.sources &&
-        <div class={`ecl-fact-figures__sources sc-ecl-fact-figures-${this.theme}`}>
-        { this.sourcesLabel &&
-          <span class={`ecl-fact-figures__sources-label sc-ecl-fact-figures-${this.theme}`}>
-            {this.sourcesLabel}
-          </span>
-        }
-          <ul class={`ecl-fact-figures__sources-list sc-ecl-fact-figures-${this.theme}`}>
-          {sourcesArray.map((source) => (
-            <li class={`ecl-fact-figures__sources-item sc-ecl-fact-figures-${this.theme}`}>
-            { source.path ? (
-              <ecl-link
-                path={source.path}
-                style-class={`ecl-fact-figures__source sc-ecl-fact-figures-${this.theme}`}
-              >
-                {source.label}
-              </ecl-link>
-              ) : (
-              <span class={`ecl-fact-figures__source sc-ecl-fact-figures-${this.theme}`}>
-                {source.label}
-              </span>
-              )
-            }
-            </li>
-          ))}
-          </ul>
-        </div>
-      }
+        <slot name="sources"></slot>
       </div>
     );
   }

@@ -1,0 +1,23 @@
+@use '@ecl/theme-eu/theme' as theme;
+@use '@ecl/theme-eu/variables' as var;
+@use '@ecl/mixins-typography/mixins' with (
+  $theme: theme.$theme,
+  $typography: var.$typography
+);
+@use '@ecl/source/source' with (
+  $theme: theme.$theme,
+  $source: var.$source
+);
+
+.ecl-source__item:last-child::after {
+  color: var(--c-d-80);
+  content: '\00a0| ';
+  display: inline;
+  padding-inline: var(--s-2xs);
+  position: relative;
+  top: 2px;
+
+  .ecl-source--inverted & {
+    color: #fff;
+  }
+}

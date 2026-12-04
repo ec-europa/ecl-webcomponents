@@ -45,7 +45,7 @@ export class EclBlockquote {
           image={this.image}
           imageAlt={this.imageAlt}
         >
-          <slot name="sources"></slot>
+          <slot name="picture-sources"></slot>
         </ecl-picture>
       : ''}
         <div class="ecl-blockquote__body">
@@ -56,8 +56,9 @@ export class EclBlockquote {
           </blockquote>
           { this.author ?
           <footer class="ecl-blockquote__attribution">
-            <cite class="ecl-blockquote__author">{this.author}</cite>
+            <span class="ecl-blockquote__author">{this.author}</span>
           </footer> : '' }
+          <slot name="sources"></slot>
         </div>
       </figure>
     );

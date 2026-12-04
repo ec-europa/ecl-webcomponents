@@ -18,17 +18,18 @@ export class EclGallery {
   @Prop() styleClass: string = '';
   @Prop({ mutable: true }) theme: string;
   @Prop() noScript: boolean = false;
+  @Prop() variant: string;
   @Prop() slidesNumber: number;
   @Prop() counterLabel: string ;
   @Prop() counterSeparator: string;
   @Prop() description: string;
   @Prop() meta: string;
-  @Prop() grid: boolean = false;
   @Prop() gridTemplate: number = 1;
   @Prop() ratio: string = '3-2';
   @Prop() nextLabel: string;
   @Prop() prevLabel: string;
   @Prop() closeLabel: string;
+  @Prop() noHover: boolean = false;
   @Prop() shareLabel: string;
   @Prop() footerLinkPath: string;
   @Prop() footerLinkLabel: string;
@@ -36,7 +37,7 @@ export class EclGallery {
   @Prop() fullWidth: boolean = false;
   @Prop() viewAllLabel: string;
   @Prop() viewAllExpandedLabel: string;
-  @Prop() expandable: boolean = true;
+  @Prop({ mutable: true }) expandable: boolean = true;
   @Prop() fullScreenLabel: string = '';
   @Prop() noOverlay: boolean = false;
   @Prop() ariaLabel: string;
@@ -69,12 +70,21 @@ export class EclGallery {
       styleClasses.push('ecl-gallery--full-width');
     }
 
-    if (this.grid) {
-      styleClasses.push('ecl-gallery--grid', `ecl-gallery--template-${this.gridTemplate}`, `ecl-gallery--ratio-${this.ratio}`);
+    if (this.variant) {
+      styleClasses.push(`ecl-gallery--${this.variant}`);
+      this.expandable = false;
+    }
+
+    if (this.variant === 'grid') {
+      styleClasses.push(`ecl-gallery--template-${this.gridTemplate}`, `ecl-gallery--ratio-${this.ratio}`);
+    }
+
+    if (this.noHover) {
+      styleClasses.push('ecl-gallery--no-hover');
     }
 
     if (this.disableOverlay) {
-      styleClasses.push('.ecl-gallery--no-overlay');
+      styleClasses.push('ecl-gallery--no-overlay');
     }
 
     return styleClasses.join(' ');
@@ -115,17 +125,34 @@ export class EclGallery {
           ? { 'data-ecl-gallery-not-expandable': true } 
           : { 'data-ecl-gallery-visible-items': this.visibleItems }
         )}
+
         {...this.noOverlay && ({ 'data-ecl-gallery-no-overlay' : true })}
         {...this.disableOverlay && ({ 'data-ecl-gallery-no-overlay' : true })}
         {...(!this.expandable && this.srGalleryLabel) && ({ 'aria-label': this.srGalleryLabel })}
       >
-        <div
-          class="ecl-gallery__list"
-          role="list"
+        <div 
+          class="ecl-gallery__viewport"
+          {...this.variant === 'portrait' && ({ 'data-ecl-gallery-slider': true })}
         >
-          <slot></slot>
+          <div
+            class="ecl-gallery__list"
+            role="list"
+          >
+            <slot></slot>
+          </div>
         </div>
         <div class="ecl-gallery__footer">
+        { this.variant === 'portrait' &&
+          <ecl-slider-pager
+            styleClass={`ecl-gallery__portrait-pager sc-ecl-gallery-${this.theme}`}
+            prevExtraClasses={`ecl-gallery__portrait-prev sc-ecl-gallery-${this.theme}`}
+            nextExtraClasses={`ecl-gallery__portrait-next sc-ecl-gallery-${this.theme}`}
+            srPrev="Show previous Slide"
+            srNext="Show next Slide"
+            hideLabel
+            size="m"
+          ></ecl-slider-pager>
+        }
         {this.expandable ? (
           <div class="ecl-gallery__info">
             <div class="ecl-gallery__info-total">
@@ -146,7 +173,7 @@ export class EclGallery {
           </div>
         ) : null}
           <hr class="ecl-gallery__footer-divider" />
-        {this.footerLinkPath && this.footerLinkLabel ? (
+        {this.footerLinkPath && this.footerLinkLabel && this.variant !== 'portrait' ? (
           <div class="ecl-gallery__footer-link">
             <ecl-link
               path={this.footerLinkPath}

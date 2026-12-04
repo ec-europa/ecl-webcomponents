@@ -131,11 +131,27 @@ const Template = (args) => {
         category="${item.category}"
         no-header="${args.noHeader}"
         description="${item.description}"
-        sources-label="Sources:"
-        sources='[
-          { "label": "Eurostat", "path": "/example.html" }
-        ]'  
-      ></ecl-animated-numbers-item>`)
+      >
+        <div slot="sources">
+          <ecl-source
+            label="Sources:"
+            style-class="${`ecl-animated-numbers__sources sc-ecl-animated-numbers-${args.theme}`}"
+          >
+            <ecl-source-item
+              style-class="ecl-animated-numbers__source"
+              link="/example.html"
+            >
+              Eurostat
+            </ecl-source-item>
+            <ecl-source-item
+              style-class="ecl-animated-numbers__source"
+              link="/example.html"
+            >
+              DG CNECT
+            </ecl-source-item>
+          </ecl-source>
+        </div>
+      </ecl-animated-numbers-item>`)
     .join('');
 
   return `<ecl-grid container>
@@ -144,12 +160,27 @@ const Template = (args) => {
       border="${args.border}"
       counter-color="${args.counterColor}"
       full-width="${args.fullWidth}"
-      sources-label="Sources:"
-      sources='[
-        { "label": "Eurostat", "path": "/example.html" },
-        { "label": "DG CNECT", "path": "/example.html" }
-      ]'  
-    >${itemMarkup}
+    >
+      ${itemMarkup}
+      <div slot="sources-global">
+        <ecl-source
+          label="Sources:"
+          style-class="${`ecl-animated-numbers__sources sc-ecl-animated-numbers-${args.theme}`}"
+        >
+          <ecl-source-item
+            style-class="ecl-animated-numbers__source"
+            link="/example.html"
+          >
+            Eurostat
+          </ecl-source-item>
+          <ecl-source-item
+            style-class="ecl-animated-numbers__source"
+            link="/example.html"
+          >
+            DG CNECT
+          </ecl-source-item>
+        </ecl-source>
+      </div>
     </ecl-animated-numbers>
   </ecl-grid>`;
 };

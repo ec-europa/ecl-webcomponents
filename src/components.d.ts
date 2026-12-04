@@ -81,14 +81,6 @@ export namespace Components {
           * @default false
          */
         "noScript": boolean;
-        /**
-          * @default ''
-         */
-        "sources": string;
-        /**
-          * @default ''
-         */
-        "sourcesLabel": string;
         "styleClass": string;
         "theme": string;
         /**
@@ -112,14 +104,6 @@ export namespace Components {
           * @default false
          */
         "noHeader": boolean;
-        /**
-          * @default ''
-         */
-        "sources": string;
-        /**
-          * @default ''
-         */
-        "sourcesLabel": string;
         "styleClass": string;
         "theme": string;
         "value": string;
@@ -545,7 +529,15 @@ export namespace Components {
           * @default false
          */
         "collapsible": boolean;
+        /**
+          * @default false
+         */
+        "hasPopover": boolean;
         "items": string;
+        /**
+          * @default 'Show more items'
+         */
+        "popoverLabel": string;
         /**
           * @default ''
          */
@@ -555,6 +547,10 @@ export namespace Components {
           * @default 'text'
          */
         "type": string;
+        /**
+          * @default false
+         */
+        "withPopover": boolean;
     }
     interface EclDescriptionListTerm {
         /**
@@ -596,6 +592,10 @@ export namespace Components {
     }
     interface EclFactFigures {
         /**
+          * @default 'light'
+         */
+        "backgroundColor": string;
+        /**
           * @default false
          */
         "centered": boolean;
@@ -616,19 +616,16 @@ export namespace Components {
          */
         "fontSize": string;
         /**
+          * @default false
+         */
+        "fullWidth": boolean;
+        /**
           * @default 'm'
          */
         "iconSize": string;
-        /**
-          * @default ''
-         */
-        "sources": string;
-        /**
-          * @default ''
-         */
-        "sourcesLabel": string;
         "styleClass": string;
         "theme": string;
+        "variant": string;
         /**
           * @default ''
          */
@@ -642,14 +639,6 @@ export namespace Components {
         "icon": string;
         "iconTransform": string;
         "itemTitle": string;
-        /**
-          * @default ''
-         */
-        "sources": string;
-        /**
-          * @default ''
-         */
-        "sourcesLabel": string;
         "styleClass": string;
         "theme": string;
         "value": string;
@@ -881,6 +870,7 @@ export namespace Components {
         "theme": string;
     }
     interface EclFormGroup {
+        "helperClass": string;
         "helperId": string;
         "helperText": string;
         /**
@@ -948,15 +938,15 @@ export namespace Components {
          */
         "fullWidth": boolean;
         /**
-          * @default false
-         */
-        "grid": boolean;
-        /**
           * @default 1
          */
         "gridTemplate": number;
         "meta": string;
         "nextLabel": string;
+        /**
+          * @default false
+         */
+        "noHover": boolean;
         /**
           * @default false
          */
@@ -978,6 +968,7 @@ export namespace Components {
          */
         "styleClass": string;
         "theme": string;
+        "variant": string;
         "viewAllExpandedLabel": string;
         "viewAllLabel": string;
         /**
@@ -1005,6 +996,10 @@ export namespace Components {
          */
         "thumbZoom": boolean;
         "thumbnail": string;
+        /**
+          * @default false
+         */
+        "titleAlwaysVisible": boolean;
         /**
           * @default 'image'
          */
@@ -1076,6 +1071,10 @@ export namespace Components {
     }
     interface EclHighlightedSearch {
         /**
+          * @default 'dark'
+         */
+        "backgroundColor": string;
+        /**
           * @default ''
          */
         "colorMode": string;
@@ -1094,11 +1093,23 @@ export namespace Components {
         /**
           * @default false
          */
+        "fullWidth": boolean;
+        /**
+          * @default false
+         */
         "hasDescription": boolean;
+        /**
+          * @default false
+         */
+        "hasSelect": boolean;
         /**
           * @default ''
          */
         "helperText": string;
+        /**
+          * @default 'center'
+         */
+        "horizontalAlignment": string;
         /**
           * @default ''
          */
@@ -1859,13 +1870,21 @@ export namespace Components {
          */
         "indicator": boolean;
         "indicatorValue": number;
+        /**
+          * @default `ecl-popover-${Math.random().toString(36).slice(2, 10)}`
+         */
         "itemId": string;
+        /**
+          * @default false
+         */
+        "link": boolean;
         /**
           * @default false
          */
         "noScript": boolean;
         "styleClass": string;
         "theme": string;
+        "toggleClass": string;
         "toggleLabel": string;
     }
     interface EclQuiz {
@@ -1927,6 +1946,8 @@ export namespace Components {
          */
         "itemId": string;
         "mainIcon": string;
+        "microTitleAnswer": string;
+        "microTitleQuestion": string;
         "options": string;
         "question": string;
         "quizName": string;
@@ -2406,6 +2427,26 @@ export namespace Components {
         "styleClass": string;
         "theme": string;
     }
+    interface EclSource {
+        /**
+          * @default false
+         */
+        "inverted": boolean;
+        "label": string;
+        "labelClass": string;
+        "listClass": string;
+        "styleClass": string;
+        "theme": string;
+    }
+    interface EclSourceItem {
+        /**
+          * @default false
+         */
+        "branded": boolean;
+        "link": string;
+        "styleClass": string;
+        "theme": string;
+    }
     interface EclSpacing {
         "breakpoint": string;
         /**
@@ -2740,6 +2781,11 @@ export namespace Components {
           * @default false
          */
         "external": boolean;
+        "icon": string;
+        /**
+          * @default 'flags'
+         */
+        "iconFamily": string;
         /**
           * @default false
          */
@@ -3531,6 +3577,18 @@ declare global {
         prototype: HTMLEclSocialMediaFollowItemElement;
         new (): HTMLEclSocialMediaFollowItemElement;
     };
+    interface HTMLEclSourceElement extends Components.EclSource, HTMLStencilElement {
+    }
+    var HTMLEclSourceElement: {
+        prototype: HTMLEclSourceElement;
+        new (): HTMLEclSourceElement;
+    };
+    interface HTMLEclSourceItemElement extends Components.EclSourceItem, HTMLStencilElement {
+    }
+    var HTMLEclSourceItemElement: {
+        prototype: HTMLEclSourceItemElement;
+        new (): HTMLEclSourceItemElement;
+    };
     interface HTMLEclSpacingElement extends Components.EclSpacing, HTMLStencilElement {
     }
     var HTMLEclSpacingElement: {
@@ -3759,6 +3817,8 @@ declare global {
         "ecl-slogan-ticker": HTMLEclSloganTickerElement;
         "ecl-social-media-follow": HTMLEclSocialMediaFollowElement;
         "ecl-social-media-follow-item": HTMLEclSocialMediaFollowItemElement;
+        "ecl-source": HTMLEclSourceElement;
+        "ecl-source-item": HTMLEclSourceItemElement;
         "ecl-spacing": HTMLEclSpacingElement;
         "ecl-spinner": HTMLEclSpinnerElement;
         "ecl-splash-page": HTMLEclSplashPageElement;
@@ -3859,14 +3919,6 @@ declare namespace LocalJSX {
           * @default false
          */
         "noScript"?: boolean;
-        /**
-          * @default ''
-         */
-        "sources"?: string;
-        /**
-          * @default ''
-         */
-        "sourcesLabel"?: string;
         "styleClass"?: string;
         "theme"?: string;
         /**
@@ -3890,14 +3942,6 @@ declare namespace LocalJSX {
           * @default false
          */
         "noHeader"?: boolean;
-        /**
-          * @default ''
-         */
-        "sources"?: string;
-        /**
-          * @default ''
-         */
-        "sourcesLabel"?: string;
         "styleClass"?: string;
         "theme"?: string;
         "value"?: string;
@@ -4326,7 +4370,15 @@ declare namespace LocalJSX {
           * @default false
          */
         "collapsible"?: boolean;
+        /**
+          * @default false
+         */
+        "hasPopover"?: boolean;
         "items"?: string;
+        /**
+          * @default 'Show more items'
+         */
+        "popoverLabel"?: string;
         /**
           * @default ''
          */
@@ -4336,6 +4388,10 @@ declare namespace LocalJSX {
           * @default 'text'
          */
         "type"?: string;
+        /**
+          * @default false
+         */
+        "withPopover"?: boolean;
     }
     interface EclDescriptionListTerm {
         /**
@@ -4377,6 +4433,10 @@ declare namespace LocalJSX {
     }
     interface EclFactFigures {
         /**
+          * @default 'light'
+         */
+        "backgroundColor"?: string;
+        /**
           * @default false
          */
         "centered"?: boolean;
@@ -4397,19 +4457,16 @@ declare namespace LocalJSX {
          */
         "fontSize"?: string;
         /**
+          * @default false
+         */
+        "fullWidth"?: boolean;
+        /**
           * @default 'm'
          */
         "iconSize"?: string;
-        /**
-          * @default ''
-         */
-        "sources"?: string;
-        /**
-          * @default ''
-         */
-        "sourcesLabel"?: string;
         "styleClass"?: string;
         "theme"?: string;
+        "variant"?: string;
         /**
           * @default ''
          */
@@ -4423,14 +4480,6 @@ declare namespace LocalJSX {
         "icon"?: string;
         "iconTransform"?: string;
         "itemTitle"?: string;
-        /**
-          * @default ''
-         */
-        "sources"?: string;
-        /**
-          * @default ''
-         */
-        "sourcesLabel"?: string;
         "styleClass"?: string;
         "theme"?: string;
         "value"?: string;
@@ -4662,6 +4711,7 @@ declare namespace LocalJSX {
         "theme"?: string;
     }
     interface EclFormGroup {
+        "helperClass"?: string;
         "helperId"?: string;
         "helperText"?: string;
         /**
@@ -4729,15 +4779,15 @@ declare namespace LocalJSX {
          */
         "fullWidth"?: boolean;
         /**
-          * @default false
-         */
-        "grid"?: boolean;
-        /**
           * @default 1
          */
         "gridTemplate"?: number;
         "meta"?: string;
         "nextLabel"?: string;
+        /**
+          * @default false
+         */
+        "noHover"?: boolean;
         /**
           * @default false
          */
@@ -4759,6 +4809,7 @@ declare namespace LocalJSX {
          */
         "styleClass"?: string;
         "theme"?: string;
+        "variant"?: string;
         "viewAllExpandedLabel"?: string;
         "viewAllLabel"?: string;
         /**
@@ -4786,6 +4837,10 @@ declare namespace LocalJSX {
          */
         "thumbZoom"?: boolean;
         "thumbnail"?: string;
+        /**
+          * @default false
+         */
+        "titleAlwaysVisible"?: boolean;
         /**
           * @default 'image'
          */
@@ -4857,6 +4912,10 @@ declare namespace LocalJSX {
     }
     interface EclHighlightedSearch {
         /**
+          * @default 'dark'
+         */
+        "backgroundColor"?: string;
+        /**
           * @default ''
          */
         "colorMode"?: string;
@@ -4875,11 +4934,23 @@ declare namespace LocalJSX {
         /**
           * @default false
          */
+        "fullWidth"?: boolean;
+        /**
+          * @default false
+         */
         "hasDescription"?: boolean;
+        /**
+          * @default false
+         */
+        "hasSelect"?: boolean;
         /**
           * @default ''
          */
         "helperText"?: string;
+        /**
+          * @default 'center'
+         */
+        "horizontalAlignment"?: string;
         /**
           * @default ''
          */
@@ -5643,13 +5714,21 @@ declare namespace LocalJSX {
          */
         "indicator"?: boolean;
         "indicatorValue"?: number;
+        /**
+          * @default `ecl-popover-${Math.random().toString(36).slice(2, 10)}`
+         */
         "itemId"?: string;
+        /**
+          * @default false
+         */
+        "link"?: boolean;
         /**
           * @default false
          */
         "noScript"?: boolean;
         "styleClass"?: string;
         "theme"?: string;
+        "toggleClass"?: string;
         "toggleLabel"?: string;
     }
     interface EclQuiz {
@@ -5711,6 +5790,8 @@ declare namespace LocalJSX {
          */
         "itemId"?: string;
         "mainIcon"?: string;
+        "microTitleAnswer"?: string;
+        "microTitleQuestion"?: string;
         "options"?: string;
         "question"?: string;
         "quizName"?: string;
@@ -6199,6 +6280,26 @@ declare namespace LocalJSX {
         "styleClass"?: string;
         "theme"?: string;
     }
+    interface EclSource {
+        /**
+          * @default false
+         */
+        "inverted"?: boolean;
+        "label"?: string;
+        "labelClass"?: string;
+        "listClass"?: string;
+        "styleClass"?: string;
+        "theme"?: string;
+    }
+    interface EclSourceItem {
+        /**
+          * @default false
+         */
+        "branded"?: boolean;
+        "link"?: string;
+        "styleClass"?: string;
+        "theme"?: string;
+    }
     interface EclSpacing {
         "breakpoint"?: string;
         /**
@@ -6533,6 +6634,11 @@ declare namespace LocalJSX {
           * @default false
          */
         "external"?: boolean;
+        "icon"?: string;
+        /**
+          * @default 'flags'
+         */
+        "iconFamily"?: string;
         /**
           * @default false
          */
@@ -6769,8 +6875,6 @@ declare namespace LocalJSX {
         "fullWidth": boolean;
         "noScript": boolean;
         "counterColor": boolean;
-        "sources": string;
-        "sourcesLabel": string;
     }
     interface EclAnimatedNumbersItemAttributes {
         "theme": string;
@@ -6785,8 +6889,6 @@ declare namespace LocalJSX {
         "itemPrefixLabel": string;
         "itemSuffixLabel": string;
         "value": string;
-        "sources": string;
-        "sourcesLabel": string;
     }
     interface EclBannerAttributes {
         "colorMode": string;
@@ -6972,6 +7074,9 @@ declare namespace LocalJSX {
         "theme": string;
         "items": string;
         "collapsible": boolean;
+        "withPopover": boolean;
+        "hasPopover": boolean;
+        "popoverLabel": string;
     }
     interface EclDescriptionListTermAttributes {
         "styleClass": string;
@@ -6994,6 +7099,9 @@ declare namespace LocalJSX {
         "theme": string;
         "styleClass": string;
         "columns": number;
+        "variant": string;
+        "backgroundColor": string;
+        "fullWidth": boolean;
         "displayIcons": boolean;
         "colorMode": string;
         "centered": boolean;
@@ -7001,8 +7109,6 @@ declare namespace LocalJSX {
         "viewAllLinkLabel": string;
         "iconSize": string;
         "fontSize": string;
-        "sources": string;
-        "sourcesLabel": string;
     }
     interface EclFactFiguresItemAttributes {
         "theme": string;
@@ -7011,8 +7117,6 @@ declare namespace LocalJSX {
         "value": string;
         "itemTitle": string;
         "iconTransform": string;
-        "sources": string;
-        "sourcesLabel": string;
     }
     interface EclFeaturedItemAttributes {
         "theme": string;
@@ -7160,6 +7264,7 @@ declare namespace LocalJSX {
         "tag": string;
         "name": string;
         "invalidIcon": string;
+        "helperClass": string;
         "labelClass": string;
     }
     interface EclGalleryAttributes {
@@ -7167,17 +7272,18 @@ declare namespace LocalJSX {
         "styleClass": string;
         "theme": string;
         "noScript": boolean;
+        "variant": string;
         "slidesNumber": number;
         "counterLabel": string;
         "counterSeparator": string;
         "description": string;
         "meta": string;
-        "grid": boolean;
         "gridTemplate": number;
         "ratio": string;
         "nextLabel": string;
         "prevLabel": string;
         "closeLabel": string;
+        "noHover": boolean;
         "shareLabel": string;
         "footerLinkPath": string;
         "footerLinkLabel": string;
@@ -7204,6 +7310,7 @@ declare namespace LocalJSX {
         "ariaLabel": string;
         "publicationDate": string;
         "videoLength": string;
+        "titleAlwaysVisible": boolean;
         "itemTitle": string;
         "meta": string;
         "type": string;
@@ -7237,6 +7344,9 @@ declare namespace LocalJSX {
         "elTitle": string;
         "helperText": string;
         "submitLabel": string;
+        "backgroundColor": string;
+        "fullWidth": boolean;
+        "horizontalAlignment": string;
         "suggestionLabel": string;
         "hasDescription": boolean;
         "inputId": string;
@@ -7244,6 +7354,7 @@ declare namespace LocalJSX {
         "inputAttrs": string;
         "formAttrs": string;
         "inputName": string;
+        "hasSelect": boolean;
     }
     interface EclIconAttributes {
         "styleClass": string;
@@ -7592,7 +7703,9 @@ declare namespace LocalJSX {
         "noScript": boolean;
         "itemId": string;
         "toggleLabel": string;
+        "toggleClass": string;
         "close": boolean;
+        "link": boolean;
         "icon": string;
         "indicator": boolean;
         "indicatorValue": number;
@@ -7618,12 +7731,14 @@ declare namespace LocalJSX {
         "flipText": string;
         "backText": string;
         "question": string;
+        "microTitleQuestion": string;
         "quizName": string;
         "image": string;
         "imageAlt": string;
         "imageDisplay": string;
         "mainIcon": string;
         "answer": string;
+        "microTitleAnswer": string;
         "answerTitle": string;
         "itemId": string;
         "options": string;
@@ -7808,6 +7923,20 @@ declare namespace LocalJSX {
         "family": string;
         "color": string;
     }
+    interface EclSourceAttributes {
+        "theme": string;
+        "styleClass": string;
+        "label": string;
+        "inverted": boolean;
+        "listClass": string;
+        "labelClass": string;
+    }
+    interface EclSourceItemAttributes {
+        "theme": string;
+        "styleClass": string;
+        "link": string;
+        "branded": boolean;
+    }
     interface EclSpacingAttributes {
         "styleClass": string;
         "theme": string;
@@ -7941,7 +8070,9 @@ declare namespace LocalJSX {
         "external": boolean;
         "colorMode": string;
         "variant": string;
+        "iconFamily": string;
         "url": string;
+        "icon": string;
         "noWrap": boolean;
     }
     interface EclTagSetAttributes {
@@ -8125,6 +8256,8 @@ declare namespace LocalJSX {
         "ecl-slogan-ticker": Omit<EclSloganTicker, keyof EclSloganTickerAttributes> & { [K in keyof EclSloganTicker & keyof EclSloganTickerAttributes]?: EclSloganTicker[K] } & { [K in keyof EclSloganTicker & keyof EclSloganTickerAttributes as `attr:${K}`]?: EclSloganTickerAttributes[K] } & { [K in keyof EclSloganTicker & keyof EclSloganTickerAttributes as `prop:${K}`]?: EclSloganTicker[K] };
         "ecl-social-media-follow": Omit<EclSocialMediaFollow, keyof EclSocialMediaFollowAttributes> & { [K in keyof EclSocialMediaFollow & keyof EclSocialMediaFollowAttributes]?: EclSocialMediaFollow[K] } & { [K in keyof EclSocialMediaFollow & keyof EclSocialMediaFollowAttributes as `attr:${K}`]?: EclSocialMediaFollowAttributes[K] } & { [K in keyof EclSocialMediaFollow & keyof EclSocialMediaFollowAttributes as `prop:${K}`]?: EclSocialMediaFollow[K] };
         "ecl-social-media-follow-item": Omit<EclSocialMediaFollowItem, keyof EclSocialMediaFollowItemAttributes> & { [K in keyof EclSocialMediaFollowItem & keyof EclSocialMediaFollowItemAttributes]?: EclSocialMediaFollowItem[K] } & { [K in keyof EclSocialMediaFollowItem & keyof EclSocialMediaFollowItemAttributes as `attr:${K}`]?: EclSocialMediaFollowItemAttributes[K] } & { [K in keyof EclSocialMediaFollowItem & keyof EclSocialMediaFollowItemAttributes as `prop:${K}`]?: EclSocialMediaFollowItem[K] };
+        "ecl-source": Omit<EclSource, keyof EclSourceAttributes> & { [K in keyof EclSource & keyof EclSourceAttributes]?: EclSource[K] } & { [K in keyof EclSource & keyof EclSourceAttributes as `attr:${K}`]?: EclSourceAttributes[K] } & { [K in keyof EclSource & keyof EclSourceAttributes as `prop:${K}`]?: EclSource[K] };
+        "ecl-source-item": Omit<EclSourceItem, keyof EclSourceItemAttributes> & { [K in keyof EclSourceItem & keyof EclSourceItemAttributes]?: EclSourceItem[K] } & { [K in keyof EclSourceItem & keyof EclSourceItemAttributes as `attr:${K}`]?: EclSourceItemAttributes[K] } & { [K in keyof EclSourceItem & keyof EclSourceItemAttributes as `prop:${K}`]?: EclSourceItem[K] };
         "ecl-spacing": Omit<EclSpacing, keyof EclSpacingAttributes> & { [K in keyof EclSpacing & keyof EclSpacingAttributes]?: EclSpacing[K] } & { [K in keyof EclSpacing & keyof EclSpacingAttributes as `attr:${K}`]?: EclSpacingAttributes[K] } & { [K in keyof EclSpacing & keyof EclSpacingAttributes as `prop:${K}`]?: EclSpacing[K] };
         "ecl-spinner": Omit<EclSpinner, keyof EclSpinnerAttributes> & { [K in keyof EclSpinner & keyof EclSpinnerAttributes]?: EclSpinner[K] } & { [K in keyof EclSpinner & keyof EclSpinnerAttributes as `attr:${K}`]?: EclSpinnerAttributes[K] } & { [K in keyof EclSpinner & keyof EclSpinnerAttributes as `prop:${K}`]?: EclSpinner[K] };
         "ecl-splash-page": Omit<EclSplashPage, keyof EclSplashPageAttributes> & { [K in keyof EclSplashPage & keyof EclSplashPageAttributes]?: EclSplashPage[K] } & { [K in keyof EclSplashPage & keyof EclSplashPageAttributes as `attr:${K}`]?: EclSplashPageAttributes[K] } & { [K in keyof EclSplashPage & keyof EclSplashPageAttributes as `prop:${K}`]?: EclSplashPage[K] };
@@ -8234,6 +8367,8 @@ declare module "@stencil/core" {
             "ecl-slogan-ticker": LocalJSX.IntrinsicElements["ecl-slogan-ticker"] & JSXBase.HTMLAttributes<HTMLEclSloganTickerElement>;
             "ecl-social-media-follow": LocalJSX.IntrinsicElements["ecl-social-media-follow"] & JSXBase.HTMLAttributes<HTMLEclSocialMediaFollowElement>;
             "ecl-social-media-follow-item": LocalJSX.IntrinsicElements["ecl-social-media-follow-item"] & JSXBase.HTMLAttributes<HTMLEclSocialMediaFollowItemElement>;
+            "ecl-source": LocalJSX.IntrinsicElements["ecl-source"] & JSXBase.HTMLAttributes<HTMLEclSourceElement>;
+            "ecl-source-item": LocalJSX.IntrinsicElements["ecl-source-item"] & JSXBase.HTMLAttributes<HTMLEclSourceItemElement>;
             "ecl-spacing": LocalJSX.IntrinsicElements["ecl-spacing"] & JSXBase.HTMLAttributes<HTMLEclSpacingElement>;
             "ecl-spinner": LocalJSX.IntrinsicElements["ecl-spinner"] & JSXBase.HTMLAttributes<HTMLEclSpinnerElement>;
             "ecl-splash-page": LocalJSX.IntrinsicElements["ecl-splash-page"] & JSXBase.HTMLAttributes<HTMLEclSplashPageElement>;

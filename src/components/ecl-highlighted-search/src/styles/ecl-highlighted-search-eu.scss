@@ -9,35 +9,28 @@
   $highlighted-search: var.$highlighted-search
 );
 
-.ecl-highlighted-search__form-content {
-  display: flex;
-  align-items: stretch;
-}
-
-.ecl-highlighted-search__form-icon {
-  flex: 0 0 auto;
-}
-
-ecl-icon {
+.ecl-highlighted-search__form-content ecl-icon {
   align-self: center;
+  grid-column: 1;
+  grid-row: 2;
+  width: fit-content;
+  z-index: 1;
 }
 
-ecl-form-group {
-  flex: 1;
+[slot='highlighted-search-select'],
+ecl-form-group,
+.ecl-form-group,
+ecl-input,
+.ecl-input {
+  display: contents;
 }
 
-.ecl-form-group {
-  display: grid !important;
-  grid-template-columns: 1fr auto;
-  grid-template-areas: 'input button';
-}
-
-ecl-input {
-  grid-area: input;
-}
-
-ecl-button {
-  grid-area: button;
+.ecl-highlighted-search__form-input,
+.ecl-select__container {
+  grid-column: 1;
+  grid-row: 2;
+  margin: 0;
+  width: 100%;
 }
 
 .ecl-highlighted-search__form-input {

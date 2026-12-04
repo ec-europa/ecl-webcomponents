@@ -40,6 +40,7 @@
 ### Used by
 
  - [ecl-carousel](../ecl-carousel)
+ - [ecl-gallery](../ecl-gallery)
  - [ecl-quiz](../ecl-quiz)
  - [ecl-story-card](../ecl-story-card)
  - [ecl-tabs](../ecl-tabs)
@@ -56,6 +57,7 @@ graph TD;
   ecl-slider-pager --> ecl-icon
   ecl-button --> ecl-indicator
   ecl-carousel --> ecl-slider-pager
+  ecl-gallery --> ecl-slider-pager
   ecl-quiz --> ecl-slider-pager
   ecl-story-card --> ecl-slider-pager
   ecl-tabs --> ecl-slider-pager

@@ -15,6 +15,9 @@ export class EclFactFigures {
   @Prop({ mutable: true }) theme: string;
   @Prop() styleClass: string;
   @Prop() columns: number = 3;
+  @Prop() variant: string;
+  @Prop() backgroundColor: string = 'light';
+  @Prop() fullWidth: boolean = false;
   @Prop() displayIcons: boolean = true;
   @Prop() colorMode: string = '';
   @Prop() centered: boolean = false;
@@ -22,18 +25,33 @@ export class EclFactFigures {
   @Prop() viewAllLinkLabel: string = '';
   @Prop() iconSize: string = 'm';
   @Prop() fontSize: string = 'l';
-  @Prop() sources: string = '';
-  @Prop() sourcesLabel: string = '';
 
   getClass(): string {
     const styleClasses = [
       `ecl-fact-figures`,
-      `ecl-fact-figures--col-${this.columns}`,
       this.styleClass
     ];
 
+    if (this.variant !== 'highlighted') {
+      styleClasses.push(`ecl-fact-figures--col-${this.columns}`);
+    } else {
+      styleClasses.push(`ecl-fact-figures--col-4`);
+    }
+
     if (this.colorMode) {
       styleClasses.push(`ecl-color-mode--${this.colorMode}`);
+    }
+
+    if (this.variant === 'highlighted') {
+      styleClasses.push(`ecl-fact-figures--highlighted`);
+    }
+
+    if (this.backgroundColor === 'dark') {
+      styleClasses.push('ecl-fact-figures--dark');
+    }
+
+    if (this.fullWidth) {
+      styleClasses.push('ecl-fact-figures--full-width');
     }
 
     if (this.fontSize === 'm') {
@@ -47,53 +65,35 @@ export class EclFactFigures {
     return styleClasses.join(' ');
   }
 
+  getContainerClass() {
+    const containerClass = ['ecl-fact-figures__container'];
+
+    if (this.fullWidth) {
+      containerClass.push('ecl-container');
+    }
+
+    return containerClass.join(' ');
+  }
+
   componentWillLoad() {
     this.theme = document.documentElement.getAttribute('data-ecl-theme') ?? (this.theme || 'ec');
   }
 
   render() {
-    const sourcesArray = this.sources ? JSON.parse(this.sources) : '';
-
     return (
       <div class={this.getClass()}>
-        <div class="ecl-fact-figures__container">
+        <div class={this.getContainerClass()}>
           <div class="ecl-fact-figures__items">
             <slot></slot>
           </div>
-        { this.sources &&
-          <div class="ecl-fact-figures__sources">
-          { this.sourcesLabel &&
-            <span class="ecl-fact-figures__sources-label">
-              {this.sourcesLabel}
-            </span>
-          }
-            <ul class="ecl-fact-figures__sources-list">
-            {sourcesArray.map((source) => (
-              <li class="ecl-fact-figures__sources-item">
-              { source.path ? (
-                <ecl-link
-                  path={source.path}
-                  style-class={`ecl-fact-figures__source sc-ecl-fact-figures-${this.theme}`}
-                >
-                  {source.label}
-                </ecl-link>
-                ) : (
-                <span class="ecl-fact-figures__source">
-                  {source.label}
-                </span>
-                )
-              }
-              </li>
-            ))}
-            </ul>
-          </div>
-        }
+          <slot name="sources-global"></slot>
         { this.viewAllLinkPath && this.viewAllLinkLabel ? 
           <div class="ecl-fact-figures__view-all">
             <ecl-link
               variant="standalone"
               styleClass={`ecl-fact-figures__view-all-link sc-ecl-fact-figures-${this.theme}`}
               path={this.viewAllLinkPath}
+              {...(this.backgroundColor === 'dark' ? { inverted: true } : {})}
             >
               <ecl-icon
                 icon="arrow-left"
