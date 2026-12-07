@@ -84,7 +84,7 @@ export class EclButton {
   getIndicator() {
     return <ecl-indicator 
               value={this.indicatorValue}
-              srLabel={this.indicatorLabel}
+              sr-label={this.indicatorLabel}
               position={this.indicatorPosition}
               shape={this.indicatorShape}
               variant={this.indicatorVariant}

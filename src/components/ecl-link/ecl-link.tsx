@@ -110,7 +110,7 @@ export class EclLink {
   getIndicator() {
     return <ecl-indicator 
               value={this.indicatorValue}
-              srLabel={this.indicatorLabel}
+              sr-label={this.indicatorLabel}
               position={this.indicatorPosition}
               shape={this.indicatorShape}
               variant={this.indicatorVariant}
@@ -168,7 +168,7 @@ export class EclLink {
           <slot></slot>
         </span> : <slot></slot>
       }
-      {this.hasIconAfter && (!this.indicator || this.indicatorPosition === 'standalone') && (
+      {this.external || this.hasIconAfter && (!this.indicator || this.indicatorPosition === 'standalone') && (
         <slot name="icon-after">{ this.external ? this.getExternal() : '' }</slot>
       )}
       {(this.indicator && this.hasIconAfter && this.indicatorPosition !== 'standalone') && (
