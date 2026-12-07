@@ -7,12 +7,15 @@
 
 ## Properties
 
-| Property     | Attribute     | Description | Type      | Default |
-| ------------ | ------------- | ----------- | --------- | ------- |
-| `noScript`   | `no-script`   |             | `boolean` | `false` |
-| `srLabel`    | `sr-label`    |             | `string`  | `''`    |
-| `styleClass` | `style-class` |             | `string`  | `''`    |
-| `value`      | `value`       |             | `string`  | `''`    |
+| Property     | Attribute     | Description | Type      | Default     |
+| ------------ | ------------- | ----------- | --------- | ----------- |
+| `noScript`   | `no-script`   |             | `boolean` | `false`     |
+| `position`   | `position`    |             | `string`  | `undefined` |
+| `shape`      | `shape`       |             | `string`  | `undefined` |
+| `srLabel`    | `sr-label`    |             | `string`  | `''`        |
+| `styleClass` | `style-class` |             | `string`  | `''`        |
+| `value`      | `value`       |             | `string`  | `''`        |
+| `variant`    | `variant`     |             | `string`  | `undefined` |
 
 
 ## Dependencies

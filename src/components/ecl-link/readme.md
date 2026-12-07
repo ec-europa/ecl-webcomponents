@@ -7,26 +7,29 @@
 
 ## Properties
 
-| Property         | Attribute         | Description | Type      | Default     |
-| ---------------- | ----------------- | ----------- | --------- | ----------- |
-| `ariaLabel`      | `aria-label`      |             | `string`  | `undefined` |
-| `branded`        | `branded`         |             | `boolean` | `false`     |
-| `download`       | `download`        |             | `boolean` | `false`     |
-| `elId`           | `el-id`           |             | `string`  | `undefined` |
-| `external`       | `external`        |             | `boolean` | `false`     |
-| `hideLabel`      | `hide-label`      |             | `boolean` | `false`     |
-| `indicator`      | `indicator`       |             | `boolean` | `false`     |
-| `indicatorLabel` | `indicator-label` |             | `string`  | `undefined` |
-| `indicatorValue` | `indicator-value` |             | `string`  | `undefined` |
-| `inverted`       | `inverted`        |             | `boolean` | `false`     |
-| `name`           | `name`            |             | `string`  | `undefined` |
-| `path`           | `path`            |             | `string`  | `undefined` |
-| `srExternal`     | `sr-external`     |             | `string`  | `undefined` |
-| `styleClass`     | `style-class`     |             | `string`  | `undefined` |
-| `target`         | `target`          |             | `string`  | `undefined` |
-| `theme`          | `theme`           |             | `string`  | `undefined` |
-| `titleAttr`      | `title-attr`      |             | `string`  | `undefined` |
-| `variant`        | `variant`         |             | `string`  | `''`        |
+| Property            | Attribute            | Description | Type      | Default     |
+| ------------------- | -------------------- | ----------- | --------- | ----------- |
+| `ariaLabel`         | `aria-label`         |             | `string`  | `undefined` |
+| `branded`           | `branded`            |             | `boolean` | `false`     |
+| `download`          | `download`           |             | `boolean` | `false`     |
+| `elId`              | `el-id`              |             | `string`  | `undefined` |
+| `external`          | `external`           |             | `boolean` | `false`     |
+| `hideLabel`         | `hide-label`         |             | `boolean` | `false`     |
+| `indicator`         | `indicator`          |             | `boolean` | `false`     |
+| `indicatorLabel`    | `indicator-label`    |             | `string`  | `undefined` |
+| `indicatorPosition` | `indicator-position` |             | `string`  | `undefined` |
+| `indicatorShape`    | `indicator-shape`    |             | `string`  | `undefined` |
+| `indicatorValue`    | `indicator-value`    |             | `string`  | `undefined` |
+| `indicatorVariant`  | `indicator-variant`  |             | `string`  | `undefined` |
+| `inverted`          | `inverted`           |             | `boolean` | `false`     |
+| `name`              | `name`               |             | `string`  | `undefined` |
+| `path`              | `path`               |             | `string`  | `undefined` |
+| `srExternal`        | `sr-external`        |             | `string`  | `undefined` |
+| `styleClass`        | `style-class`        |             | `string`  | `undefined` |
+| `target`            | `target`             |             | `string`  | `undefined` |
+| `theme`             | `theme`              |             | `string`  | `undefined` |
+| `titleAttr`         | `title-attr`         |             | `string`  | `undefined` |
+| `variant`           | `variant`            |             | `string`  | `''`        |
 
 
 ## Slots

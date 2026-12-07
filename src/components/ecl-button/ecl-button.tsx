@@ -1,4 +1,4 @@
-import { Component, Prop, h, Element, State } from '@stencil/core';
+import { Component, Prop, h, Element, State, Fragment } from '@stencil/core';
 
 @Component({
   tag: 'ecl-button',
@@ -23,7 +23,11 @@ export class EclButton {
   @Prop() ariaControls: string;
   @Prop() itemId: string;
   @Prop() indicator: boolean = false;
+  @Prop() indicatorPosition: string;
+  @Prop() indicatorShape: string;
   @Prop() indicatorValue: string = '';
+  @Prop() indicatorVariant: string = '';
+  @Prop() indicatorLabel: string = '';
   @Prop({ reflect: true }) disabled: boolean = false;
   @State() hasLabelContent: boolean = false;
 
@@ -77,6 +81,16 @@ export class EclButton {
     return !!this.el.querySelector('[slot="icon-after"]');
   }
 
+  getIndicator() {
+    return <ecl-indicator 
+              value={this.indicatorValue}
+              srLabel={this.indicatorLabel}
+              position={this.indicatorPosition}
+              shape={this.indicatorShape}
+              variant={this.indicatorVariant}
+            ></ecl-indicator>
+  }
+
   render() {
     return (
       <button
@@ -86,13 +100,13 @@ export class EclButton {
         {...(this.itemId && { id: this.itemId })}
       >
         <span class={`ecl-button__container${this.containerExtraClasses ? ' ' + this.containerExtraClasses : ''}`}>
-          {this.hasIconBefore && !this.indicator && (
+          {this.hasIconBefore && (!this.indicator || this.indicatorPosition === 'standalone') && (
             <slot name="icon-before"></slot>
           )}
-          {this.indicator && this.hasIconBefore && (
+          {(this.indicator && this.hasIconBefore && this.indicatorPosition !== 'standalone') && (
             <span class="ecl-button__icon-container">
               <slot name="icon-before"></slot>
-              <ecl-indicator  value={this.indicatorValue}></ecl-indicator>
+              {this.getIndicator()}
             </span>
           )}
 
@@ -100,14 +114,17 @@ export class EclButton {
             <slot></slot>
           </span>
 
-          {this.hasIconAfter && !this.indicator && (
+          {this.hasIconAfter && (!this.indicator || this.indicatorPosition === 'standalone') && (
             <slot name="icon-after"></slot>
           )}
-          {this.indicator && this.hasIconAfter && (
+          {(this.indicator && this.hasIconAfter && this.indicatorPosition !== 'standalone') && (
             <span class="ecl-button__icon-container">
               <slot name="icon-after"></slot>
-              <ecl-indicator  value={this.indicatorValue}></ecl-indicator>
+              {this.getIndicator()}
             </span>
+          )}
+          {(this.indicator && this.indicatorPosition === 'standalone') && (
+            <Fragment>{this.getIndicator()}</Fragment>
           )}
         </span>
       </button>

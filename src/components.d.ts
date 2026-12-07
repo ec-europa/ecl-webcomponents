@@ -239,7 +239,17 @@ export namespace Components {
         /**
           * @default ''
          */
+        "indicatorLabel": string;
+        "indicatorPosition": string;
+        "indicatorShape": string;
+        /**
+          * @default ''
+         */
         "indicatorValue": string;
+        /**
+          * @default ''
+         */
+        "indicatorVariant": string;
         "itemId": string;
         /**
           * @default 'l'
@@ -1172,6 +1182,8 @@ export namespace Components {
           * @default false
          */
         "noScript": boolean;
+        "position": string;
+        "shape": string;
         /**
           * @default ''
          */
@@ -1184,6 +1196,7 @@ export namespace Components {
           * @default ''
          */
         "value": string;
+        "variant": string;
     }
     interface EclInpageNavigation {
         /**
@@ -1296,7 +1309,10 @@ export namespace Components {
          */
         "indicator": boolean;
         "indicatorLabel": string;
+        "indicatorPosition": string;
+        "indicatorShape": string;
         "indicatorValue": string;
+        "indicatorVariant": string;
         /**
           * @default false
          */
@@ -4077,7 +4093,17 @@ declare namespace LocalJSX {
         /**
           * @default ''
          */
+        "indicatorLabel"?: string;
+        "indicatorPosition"?: string;
+        "indicatorShape"?: string;
+        /**
+          * @default ''
+         */
         "indicatorValue"?: string;
+        /**
+          * @default ''
+         */
+        "indicatorVariant"?: string;
         "itemId"?: string;
         /**
           * @default 'l'
@@ -5013,6 +5039,8 @@ declare namespace LocalJSX {
           * @default false
          */
         "noScript"?: boolean;
+        "position"?: string;
+        "shape"?: string;
         /**
           * @default ''
          */
@@ -5025,6 +5053,7 @@ declare namespace LocalJSX {
           * @default ''
          */
         "value"?: string;
+        "variant"?: string;
     }
     interface EclInpageNavigation {
         /**
@@ -5140,7 +5169,10 @@ declare namespace LocalJSX {
          */
         "indicator"?: boolean;
         "indicatorLabel"?: string;
+        "indicatorPosition"?: string;
+        "indicatorShape"?: string;
         "indicatorValue"?: string;
+        "indicatorVariant"?: string;
         /**
           * @default false
          */
@@ -6954,7 +6986,11 @@ declare namespace LocalJSX {
         "ariaControls": string;
         "itemId": string;
         "indicator": boolean;
+        "indicatorPosition": string;
+        "indicatorShape": string;
         "indicatorValue": string;
+        "indicatorVariant": string;
+        "indicatorLabel": string;
         "disabled": boolean;
     }
     interface EclCardAttributes {
@@ -7372,6 +7408,9 @@ declare namespace LocalJSX {
         "value": string;
         "noScript": boolean;
         "srLabel": string;
+        "position": string;
+        "shape": string;
+        "variant": string;
         "styleClass": string;
     }
     interface EclInpageNavigationAttributes {
@@ -7441,6 +7480,9 @@ declare namespace LocalJSX {
         "indicator": boolean;
         "indicatorValue": string;
         "indicatorLabel": string;
+        "indicatorPosition": string;
+        "indicatorShape": string;
+        "indicatorVariant": string;
     }
     interface EclListIllustrationAttributes {
         "theme": string;

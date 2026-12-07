@@ -139,7 +139,11 @@ export const EclButton: StencilVueComponent<JSX.EclButton> = /*@__PURE__*/ defin
   'ariaControls',
   'itemId',
   'indicator',
+  'indicatorPosition',
+  'indicatorShape',
   'indicatorValue',
+  'indicatorVariant',
+  'indicatorLabel',
   'disabled'
 ]);
 
@@ -629,6 +633,9 @@ export const EclIndicator: StencilVueComponent<JSX.EclIndicator> = /*@__PURE__*/
   'value',
   'noScript',
   'srLabel',
+  'position',
+  'shape',
+  'variant',
   'styleClass'
 ]);
 
@@ -716,7 +723,10 @@ export const EclLink: StencilVueComponent<JSX.EclLink> = /*@__PURE__*/ defineCon
   'download',
   'indicator',
   'indicatorValue',
-  'indicatorLabel'
+  'indicatorLabel',
+  'indicatorPosition',
+  'indicatorShape',
+  'indicatorVariant'
 ]);
 
 
