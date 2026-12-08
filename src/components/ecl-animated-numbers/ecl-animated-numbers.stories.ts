@@ -110,6 +110,15 @@ const items = [
     category: 'Revenue',
     description: 'Integer pharetra lacinia tristique',
   },
+  {
+    icon: 'currency-dollar',
+    itemPrefix: '$',
+    itemPrefixLabel: 'dollars',
+    value: '876',
+    itemSuffix: 'millions',
+    category: 'Revenue',
+    description: 'Integer pharetra lacinia tristique',
+  },
 ];
 
 export default {
@@ -138,13 +147,13 @@ const Template = (args) => {
             style-class="${`ecl-animated-numbers__sources sc-ecl-animated-numbers-${args.theme}`}"
           >
             <ecl-source-item
-              style-class="ecl-animated-numbers__source"
+              style-class="ecl-animated-numbers__sources-item"
               link="/example.html"
             >
               Eurostat
             </ecl-source-item>
             <ecl-source-item
-              style-class="ecl-animated-numbers__source"
+              style-class="ecl-animated-numbers__sources-item"
               link="/example.html"
             >
               DG CNECT
@@ -168,13 +177,13 @@ const Template = (args) => {
           style-class="${`ecl-animated-numbers__sources sc-ecl-animated-numbers-${args.theme}`}"
         >
           <ecl-source-item
-            style-class="ecl-animated-numbers__source"
+            style-class="ecl-animated-numbers__sources-item"
             link="/example.html"
           >
             Eurostat
           </ecl-source-item>
           <ecl-source-item
-            style-class="ecl-animated-numbers__source"
+            style-class="ecl-animated-numbers__sources-item"
             link="/example.html"
           >
             DG CNECT

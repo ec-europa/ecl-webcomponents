@@ -62,12 +62,20 @@ export class EclAnimatedNumbers {
     }
 
     // Find all the sources link and make them inverted if a bckground is used
-    if (this.withBackground) {
-      const sources = this.el.querySelectorAll('.ecl-animated-numbers__sources-item a');
+    if (this.withBackground || this.fullWidth) {
+      const sources = this.el.querySelectorAll('.ecl-animated-numbers__sources');
+      if (sources) {
+        sources.forEach((source) => {
+          source.classList.add('ecl-source--inverted');
+        });
+      }
 
-      sources.forEach((source) => {
-        source.classList.add('ecl-link--inverted');
-      });
+      const sourcesItem = this.el.querySelectorAll('.ecl-animated-numbers__sources-item a');
+      if (sourcesItem) {
+        sourcesItem.forEach((source) => {
+          source.classList.add('ecl-link--inverted');
+        });
+      }
     }
   }
 

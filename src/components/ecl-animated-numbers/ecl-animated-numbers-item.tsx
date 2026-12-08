@@ -53,7 +53,6 @@ export class EclAnimatedNumbersItem {
             icon={this.icon}
             size="xl"
             family="phosphor"
-            color={this.counterColor ? 'primary' : ''}
             style-class={`ecl-animated-number__icon sc-ecl-animated-numbers-${this.theme}`}
           >
           </ecl-icon>

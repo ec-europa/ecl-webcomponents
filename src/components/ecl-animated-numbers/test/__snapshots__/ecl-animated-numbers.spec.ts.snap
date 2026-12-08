@@ -13,7 +13,7 @@ exports[`ecl-animated-numbers renders correctly 1`] = `
               Revenue
             </div>
             <ecl-icon style-class="ecl-animated-number__icon sc-ecl-animated-numbers-ec">
-              <span class="ecl-animated-number__icon ecl-icon ecl-icon--xl sc-ecl-animated-numbers-ec wt-icon--placeholder wt-icon--primary wt-icon-phosphor--users"></span>
+              <span class="ecl-animated-number__icon ecl-icon ecl-icon--xl sc-ecl-animated-numbers-ec wt-icon--placeholder wt-icon-phosphor--users"></span>
             </ecl-icon>
           </div>
           <div class="ecl-animated-number__content sc-ecl-animated-numbers-ec">
@@ -40,7 +40,7 @@ exports[`ecl-animated-numbers renders correctly 1`] = `
               Revenue
             </div>
             <ecl-icon style-class="ecl-animated-number__icon sc-ecl-animated-numbers-ec">
-              <span class="ecl-animated-number__icon ecl-icon ecl-icon--xl sc-ecl-animated-numbers-ec wt-icon--placeholder wt-icon--primary wt-icon-phosphor--currency-eur"></span>
+              <span class="ecl-animated-number__icon ecl-icon ecl-icon--xl sc-ecl-animated-numbers-ec wt-icon--placeholder wt-icon-phosphor--currency-eur"></span>
             </ecl-icon>
           </div>
           <div class="ecl-animated-number__content sc-ecl-animated-numbers-ec">
@@ -70,7 +70,7 @@ exports[`ecl-animated-numbers renders correctly 1`] = `
               Revenue
             </div>
             <ecl-icon style-class="ecl-animated-number__icon sc-ecl-animated-numbers-ec">
-              <span class="ecl-animated-number__icon ecl-icon ecl-icon--xl sc-ecl-animated-numbers-ec wt-icon--placeholder wt-icon--primary wt-icon-phosphor--trend-up"></span>
+              <span class="ecl-animated-number__icon ecl-icon ecl-icon--xl sc-ecl-animated-numbers-ec wt-icon--placeholder wt-icon-phosphor--trend-up"></span>
             </ecl-icon>
           </div>
           <div class="ecl-animated-number__content sc-ecl-animated-numbers-ec">
@@ -100,7 +100,7 @@ exports[`ecl-animated-numbers renders correctly 1`] = `
               Revenue
             </div>
             <ecl-icon style-class="ecl-animated-number__icon sc-ecl-animated-numbers-ec">
-              <span class="ecl-animated-number__icon ecl-icon ecl-icon--xl sc-ecl-animated-numbers-ec wt-icon--placeholder wt-icon--primary wt-icon-phosphor--pulse"></span>
+              <span class="ecl-animated-number__icon ecl-icon ecl-icon--xl sc-ecl-animated-numbers-ec wt-icon--placeholder wt-icon-phosphor--pulse"></span>
             </ecl-icon>
           </div>
           <div class="ecl-animated-number__content sc-ecl-animated-numbers-ec">
@@ -130,7 +130,7 @@ exports[`ecl-animated-numbers renders correctly 1`] = `
               Revenue
             </div>
             <ecl-icon style-class="ecl-animated-number__icon sc-ecl-animated-numbers-ec">
-              <span class="ecl-animated-number__icon ecl-icon ecl-icon--xl sc-ecl-animated-numbers-ec wt-icon--placeholder wt-icon--primary wt-icon-phosphor--atom"></span>
+              <span class="ecl-animated-number__icon ecl-icon ecl-icon--xl sc-ecl-animated-numbers-ec wt-icon--placeholder wt-icon-phosphor--atom"></span>
             </ecl-icon>
           </div>
           <div class="ecl-animated-number__content sc-ecl-animated-numbers-ec">
@@ -160,7 +160,7 @@ exports[`ecl-animated-numbers renders correctly 1`] = `
               Revenue
             </div>
             <ecl-icon style-class="ecl-animated-number__icon sc-ecl-animated-numbers-ec">
-              <span class="ecl-animated-number__icon ecl-icon ecl-icon--xl sc-ecl-animated-numbers-ec wt-icon--placeholder wt-icon--primary wt-icon-phosphor--bell-simple"></span>
+              <span class="ecl-animated-number__icon ecl-icon ecl-icon--xl sc-ecl-animated-numbers-ec wt-icon--placeholder wt-icon-phosphor--bell-simple"></span>
             </ecl-icon>
           </div>
           <div class="ecl-animated-number__content sc-ecl-animated-numbers-ec">
@@ -190,7 +190,7 @@ exports[`ecl-animated-numbers renders correctly 1`] = `
               Revenue
             </div>
             <ecl-icon style-class="ecl-animated-number__icon sc-ecl-animated-numbers-ec">
-              <span class="ecl-animated-number__icon ecl-icon ecl-icon--xl sc-ecl-animated-numbers-ec wt-icon--placeholder wt-icon--primary wt-icon-phosphor--boat"></span>
+              <span class="ecl-animated-number__icon ecl-icon ecl-icon--xl sc-ecl-animated-numbers-ec wt-icon--placeholder wt-icon-phosphor--boat"></span>
             </ecl-icon>
           </div>
           <div class="ecl-animated-number__content sc-ecl-animated-numbers-ec">
