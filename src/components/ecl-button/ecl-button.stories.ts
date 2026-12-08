@@ -82,7 +82,7 @@ const getArgTypes = () => {
       name: 'Icon only',
       type: { name: 'boolean'},
       description: 'Hides the label (not for screen-readers)',
-      if: { arg: 'icon', truthy: true },
+      if: { arg: 'icon', neq: 'none' },
     },
     icon: {
       name: 'icon',
@@ -95,7 +95,7 @@ const getArgTypes = () => {
       type: { name: 'select' },
       options: ['before', 'after'],
       description: 'Before or after the button label',
-      if: { arg: 'icon', truthy: true },
+      if: { arg: 'icon', neq: 'none' },
     },
     iconRotate: {
       name: 'rotate',
@@ -106,7 +106,7 @@ const getArgTypes = () => {
         '180',
         '270',
       ],
-      if: { arg: 'icon', truthy: true },
+      if: { arg: 'icon', neq: 'none' },
     },
     iconFlip: {
       name: 'flip',
@@ -115,19 +115,19 @@ const getArgTypes = () => {
         'horizontal',
         'vertical',
       ],
-      if: { arg: 'icon', truthy: true },
+      if: { arg: 'icon', neq: 'none' },
     },
     indicator: {
       name: 'indicator',
       type: { name: 'boolean' },
       description: 'Show an indicator (only visible when label is hidden and icon exists)',
-      if: { arg: 'icon', truthy: true },
+      if: { arg: 'icon', neq: 'none' },
     },
     indicatorValue: {
       name: 'indicator value',
       type: { name: 'number' },
       description: 'Value of the indicator (only visible when showIndicator is true)',
-      if: { arg: 'indicator', truthy: true },
+      if: { arg: 'icon', neq: 'none' },
     },
     indicatorLabel: {
       name: 'indicator-label',

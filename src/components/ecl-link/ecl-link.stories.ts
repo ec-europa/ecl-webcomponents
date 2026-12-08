@@ -66,7 +66,7 @@ const getArgTypes = () => {
       type: { name: 'select' },
       options: ['before', 'after'],
       description: 'Before or after the link label',
-      if: { arg: 'icon', truthy: true },
+      if: { arg: 'icon', neq: 'none' },
     },
     iconRotate: {
       name: 'icon rotate',
@@ -77,7 +77,7 @@ const getArgTypes = () => {
         '180',
         '270',
       ],
-      if: { arg: 'icon', truthy: true },
+      if: { arg: 'icon', neq: 'none' },
     },
     iconFlip: {
       name: 'icon flip',
@@ -87,13 +87,13 @@ const getArgTypes = () => {
         'horizontal',
         'vertical',
       ],
-      if: { arg: 'icon', truthy: true },
+      if: { arg: 'icon', neq: 'none'},
     },
     hideLabel: {
       name: 'hide-label',
       type: { name: 'boolean' },
       description: 'hide-label',
-      if: { arg: 'icon', neq: undefined },
+      if: { arg: 'icon', neq: 'none' },
     },
     indicator: {
       name: 'indicator',
