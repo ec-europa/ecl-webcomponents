@@ -144,6 +144,7 @@ minimumReleaseAgeExclude:
   - '@ecl/utility-typography@5.5.0'
   - '@ecl/utility-z-index@5.5.0'
   - '@ecl/video@5.5.0'
-  - eslint-plugin-jest@29.17.2
+  - eslint-plugin-jest@29.17.2 || 29.17.4
   - '@storybook/addon-links@11.0.0'
   - storybook@11.0.0
+  - eslint-config-prettier@10.2.0
