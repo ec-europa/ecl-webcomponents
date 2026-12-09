@@ -2,7 +2,7 @@
   "name": "@ecl/web-components-description-list",
   "author": "European Commission",
   "license": "EUPL-1.2",
-  "version": "0.32.0",
+  "version": "0.33.0",
   "description": "ECL Link",
   "main": "ecl-description-list.tsx",
   "private": true,
@@ -13,8 +13,8 @@
     "prepublish": "npm run build"
   },
   "dependencies": {
-    "@ecl/web-components-popover": "0.32.0",
-    "@ecl/web-components-tag": "0.32.0"
+    "@ecl/web-components-popover": "0.33.0",
+    "@ecl/web-components-tag": "0.33.0"
   },
   "devDependencies": {
     "@ecl/builder": "5.5.0",
