@@ -2,7 +2,7 @@
   "name": "@ecl/web-components-gallery",
   "author": "European Commission",
   "license": "EUPL-1.2",
-  "version": "0.32.0",
+  "version": "0.33.0",
   "description": "ECL Gallery",
   "main": "ecl-gallery.tsx",
   "private": true,
@@ -13,17 +13,17 @@
     "prepublish": "npm run build"
   },
   "dependencies": {
-    "@ecl/web-components-slider": "0.32.0",
-    "@ecl/web-components-button": "0.32.0",
-    "@ecl/web-components-link": "0.32.0"
+    "@ecl/web-components-button": "0.33.0",
+    "@ecl/web-components-link": "0.33.0",
+    "@ecl/web-components-slider": "0.33.0"
   },
   "devDependencies": {
     "@ecl/builder": "5.5.0",
     "@ecl/gallery": "5.5.0",
     "@ecl/grid": "5.5.0",
+    "@ecl/mixins-typography": "5.5.0",
     "@ecl/theme-ec": "5.5.0",
     "@ecl/theme-eu": "5.5.0",
-    "@ecl/mixins-typography": "5.5.0",
     "@ecl/utility-screen-reader": "5.5.0",
     "cross-env": "10.1.0"
   },

@@ -2,7 +2,7 @@
   "name": "@ecl/web-components-indicator",
   "author": "European Commission",
   "license": "EUPL-1.2",
-  "version": "0.32.0",
+  "version": "0.33.0",
   "description": "ECL Indicator",
   "main": "ecl-indicator.tsx",
   "private": true,
@@ -14,8 +14,8 @@
   },
   "devDependencies": {
     "@ecl/builder": "5.5.0",
-    "@ecl/indicator": "5.5.0",
     "@ecl/grid": "5.5.0",
+    "@ecl/indicator": "5.5.0",
     "@ecl/theme-ec": "5.5.0",
     "@ecl/theme-eu": "5.5.0",
     "@ecl/utility-screen-reader": "5.5.0",

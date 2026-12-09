@@ -2,7 +2,7 @@
   "name": "@ecl/web-components-blockquote",
   "author": "European Commission",
   "license": "EUPL-1.2",
-  "version": "0.32.0",
+  "version": "0.33.0",
   "description": "ECL Blockquote",
   "main": "ecl-blockquote.tsx",
   "private": true,
@@ -13,8 +13,8 @@
     "prepublish": "npm run build"
   },
   "dependencies": {
-    "@ecl/web-components-picture": "0.32.0",
-    "@ecl/web-components-source": "0.32.0"
+    "@ecl/web-components-picture": "0.33.0",
+    "@ecl/web-components-source": "0.33.0"
   },
   "devDependencies": {
     "@ecl/blockquote": "5.5.0",
