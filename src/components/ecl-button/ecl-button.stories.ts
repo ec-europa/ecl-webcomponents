@@ -10,7 +10,7 @@ const getArgs = () => {
     variant: 'primary',
     size: 'l',
     buttonStyle: '',
-    icon: '',
+    icon: 'none',
     iconPosition: 'after',
     iconRotate: '',
     iconFlip: '',
@@ -127,12 +127,12 @@ const getArgTypes = () => {
       name: 'indicator value',
       type: { name: 'number' },
       description: 'Value of the indicator (only visible when showIndicator is true)',
-      if: { arg: 'icon', neq: 'none' },
+      if: { arg: 'indicator' },
     },
     indicatorLabel: {
       name: 'indicator-label',
       type: { name: 'string' },
-      if: { arg: 'indicator'},
+      if: { arg: 'indicator' },
     },
     indicatorPosition: {
       name: 'indicator-position',
