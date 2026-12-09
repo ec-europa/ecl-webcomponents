@@ -15,7 +15,9 @@ export class EclTag {
   @Prop() external: boolean = false;
   @Prop() colorMode: string;
   @Prop() variant: string = 'link';
+  @Prop() iconFamily: string = 'flags';
   @Prop() url: string = '';
+  @Prop() icon: string;
   @Prop() noWrap: boolean = false;
   @State() toBeRemoved: boolean = false;
 
@@ -53,8 +55,9 @@ export class EclTag {
 
   getExternal() {
     return (
-      <ecl-icon 
-        icon="external"
+      <ecl-icon
+        family="phosphor"
+        icon="arrow-square-out"
         style-class={`ecl-tag__icon ecl-tag__icon--external sc-ecl-tag-${this.theme}`}
         size="2xs"
       >
@@ -72,7 +75,8 @@ export class EclTag {
         }}
       >
         <ecl-icon 
-          icon="close-outline"
+          icon="x"
+          family="phosphor"
           style-class={`ecl-tag__icon-close sc-ecl-tag-${this.theme}`}
           size="xs"
         >
@@ -93,7 +97,17 @@ export class EclTag {
         {...(this.variant === 'link' && { href: this.url })}
         {...(this.variant === 'removable' && { type: 'button' })}
       >
-        <slot></slot>
+      { this.icon &&
+        <ecl-icon 
+          icon={this.icon}
+          family={this.iconFamily}
+          style-class={`ecl-tag__icon ecl-tag__icon--before sc-ecl-tag-${this.theme}`}
+          size="xs"
+        ></ecl-icon>
+      }
+        <span class="ecl-tag__label">
+          <slot></slot>
+        </span>
         { this.variant === 'link' && this.external ? this.getExternal() : '' }
         { this.variant === 'removable' ? this.getRemovable() : '' }
       </Element>

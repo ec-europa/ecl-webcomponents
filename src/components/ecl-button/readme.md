@@ -13,7 +13,11 @@
 | `disabled`              | `disabled`                |             | `boolean` | `false`     |
 | `hideLabel`             | `hide-label`              |             | `boolean` | `false`     |
 | `indicator`             | `indicator`               |             | `boolean` | `false`     |
+| `indicatorLabel`        | `indicator-label`         |             | `string`  | `''`        |
+| `indicatorPosition`     | `indicator-position`      |             | `string`  | `undefined` |
+| `indicatorShape`        | `indicator-shape`         |             | `string`  | `undefined` |
 | `indicatorValue`        | `indicator-value`         |             | `string`  | `''`        |
+| `indicatorVariant`      | `indicator-variant`       |             | `string`  | `''`        |
 | `itemId`                | `item-id`                 |             | `string`  | `undefined` |
 | `size`                  | `size`                    |             | `string`  | `'l'`       |
 | `styleClass`            | `style-class`             |             | `string`  | `''`        |

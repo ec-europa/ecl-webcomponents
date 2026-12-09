@@ -20,7 +20,7 @@ exports[`ecl-featured-item renders correctly 1`] = `
           </div>
           <ecl-link aria-describedby="featured-item-demo-title" style-class="ecl-featured-item__link sc-ecl-featured-item-ec ">
             <!---->
-            <a aria-describedby="featured-item-demo-title" class="ecl-featured-item__link ecl-link ecl-link--icon ecl-link--icon-after ecl-link--standalone sc-ecl-featured-item-ec" href="/example.html">
+            <a aria-describedby="featured-item-demo-title" class="ecl-featured-item__link ecl-link ecl-link--icon ecl-link--icon-after sc-ecl-featured-item-ec" href="/example.html">
               <span class="ecl-link__label">
                 Read more
               </span>
@@ -78,7 +78,7 @@ exports[`ecl-featured-item renders correctly with all the options specified 1`] 
           </div>
           <ecl-link aria-describedby="featured-item-demo-with-options-title" style-class="ecl-featured-item__link sc-ecl-featured-item-ec ecl-featured-item--link-highlighted">
             <!---->
-            <a aria-describedby="featured-item-demo-with-options-title" class="ecl-featured-item--link-highlighted ecl-featured-item__link ecl-link ecl-link--icon ecl-link--icon-after ecl-link--standalone sc-ecl-featured-item-ec" href="/example.html">
+            <a aria-describedby="featured-item-demo-with-options-title" class="ecl-featured-item--link-highlighted ecl-featured-item__link ecl-link ecl-link--icon ecl-link--icon-after sc-ecl-featured-item-ec" href="/example.html">
               <span class="ecl-link__label">
                 Read more
               </span>

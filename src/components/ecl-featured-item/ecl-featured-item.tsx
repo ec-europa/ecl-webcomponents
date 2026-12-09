@@ -106,7 +106,7 @@ export class EclFeaturedItem {
               </div>
             { (this.linkPath && this.linkLabel) &&
               <ecl-link
-                variant={`${this.linkType === 'button' ? 'primary-neutral' : 'standalone' }`}
+                variant={`${this.linkType === 'button' ? 'primary-neutral' : '' }`}
                 style-class={`ecl-featured-item__link sc-ecl-featured-item-${this.theme} ${this.linkType === 'highlighted' ? 'ecl-featured-item--link-highlighted' : ''}`}
                 path={this.linkPath}
                 aria-describedby={this.elId + '-title'}

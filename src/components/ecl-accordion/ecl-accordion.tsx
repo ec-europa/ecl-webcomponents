@@ -53,7 +53,7 @@ export class EclAccordion {
       const container = item.querySelector('.ecl-accordion__item');
       if (container) {
         container.classList.toggle('is-first', index === 0);
-        container.classList.toggle('is-last', index === items.length - 1);
+        container.classList.toggle('is-last', index === items.length - 1 && items.length > 1);
       }
     });
 

@@ -41,7 +41,10 @@ const Template = (args) =>
     </ecl-description-list-term>
     <ecl-description-list-definition
       type="tag"
-      items='[{"label": "Link tag", "url": "${randomizedLink('/example.html')}"},{"label": "Long link tag", "url": "${randomizedLink('/example.html')}"}]'
+      collapsible
+      with-popover
+      popover-label="Show more items"
+      items='[{"label": "Link tag", "url": "${randomizedLink('/example.html')}"}, {"label": "Link tag", "url": "${randomizedLink('/example.html')}"} ,{"label": "Long link tag", "url": "${randomizedLink('/example.html')}"}]'
     >
     </ecl-description-list-definition>
     <ecl-description-list-term>

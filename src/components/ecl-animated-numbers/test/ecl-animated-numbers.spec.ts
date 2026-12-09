@@ -3,6 +3,7 @@ import { EclAnimatedNumbers } from '../ecl-animated-numbers';
 import { EclAnimatedNumbersItem } from '../ecl-animated-numbers-item';
 import { EclLink } from '../../ecl-link/ecl-link';
 import { EclIcon } from '../../ecl-icon/ecl-icon';
+import { EclSource } from '../../ecl-source/ecl-source';
 
 describe('ecl-animated-numbers', () => {
   beforeEach(() => {
@@ -11,15 +12,10 @@ describe('ecl-animated-numbers', () => {
 
   it('renders correctly', async () => {
     const page = await newSpecPage({
-      components: [EclAnimatedNumbers, EclAnimatedNumbersItem, EclLink, EclIcon],
+      components: [EclAnimatedNumbers, EclAnimatedNumbersItem, EclLink, EclIcon, EclSource],
       html: `<ecl-animated-numbers
               counter-color="false"
               no-script
-              sources-label="Sources:"
-              sources='[
-                { "label": "Eurostat", "path": "/example.html" },
-                { "label": "DG CNECT", "path": "/example.html" }
-              ]' 
             >
               <ecl-animated-numbers-item
                 icon="users"
@@ -29,10 +25,6 @@ describe('ecl-animated-numbers', () => {
                 item-suffix-label="euro"
                 category="Revenue"
                 description="Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris."
-                sources-label="Sources:"
-                sources='[
-                  { "label": "DG CNECT", "path": "/example.html" }
-                ]'
               >
               </ecl-animated-numbers-item>
               <ecl-animated-numbers-item
@@ -43,10 +35,6 @@ describe('ecl-animated-numbers', () => {
                 item-suffix-label="euro"
                 category="Revenue"
                 description="Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-                sources-label="Sources:"
-                sources='[
-                  { "label": "DG CNECT", "path": "/example.html" }
-                ]'
               >
               </ecl-animated-numbers-item>
               <ecl-animated-numbers-item
@@ -57,10 +45,6 @@ describe('ecl-animated-numbers', () => {
                 item-suffix-label="less than"
                 category="Revenue"
                 description="Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris."
-                sources-label="Sources:"
-                sources='[
-                  { "label": "DG CNECT", "path": "/example.html" }
-                ]'
               >
               </ecl-animated-numbers-item>
               <ecl-animated-numbers-item
@@ -71,10 +55,6 @@ describe('ecl-animated-numbers', () => {
                 item-suffix="billions"
                 category="Revenue"
                 description="Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit."
-                sources-label="Sources:"
-                sources='[
-                  { "label": "DG CNECT", "path": "/example.html" }
-                ]'
               >
               </ecl-animated-numbers-item>
               <ecl-animated-numbers-item
@@ -85,10 +65,6 @@ describe('ecl-animated-numbers', () => {
                 item-suffix="millions"
                 category="Revenue"
                 description="Curabitur ut mauris quam. Fusce non consequat ipsum"
-                sources-label="Sources:"
-                sources='[
-                  { "label": "DG CNECT", "path": "/example.html" }
-                ]'
               >
               </ecl-animated-numbers-item>
               <ecl-animated-numbers-item
@@ -99,10 +75,6 @@ describe('ecl-animated-numbers', () => {
                 item-suffix="billions"
                 category="Revenue"
                 description="Curabitur ut mauris quam. Fusce non consequat ipsum"
-                sources-label="Sources:"
-                sources='[
-                  { "label": "DG CNECT", "path": "/example.html" }
-                ]'
               >
               </ecl-animated-numbers-item>
               <ecl-animated-numbers-item
@@ -113,12 +85,27 @@ describe('ecl-animated-numbers', () => {
                 item-suffix="billions"
                 category="Revenue"
                 description="Integer pharetra lacinia tristique"
-                sources-label="Sources:"
-                sources='[
-                  { "label": "DG CNECT", "path": "/example.html" }
-                ]'
               >
               </ecl-animated-numbers-item>
+              <div slot="sources-global">
+                <ecl-source
+                  label="Sources:"
+                  style-class="ecl-animated-numbers__sources"
+                >
+                  <ecl-source-item
+                    style-class="ecl-animated-numbers__source"
+                    link="/example.html"
+                  >
+                    Eurostat
+                  </ecl-source-item>
+                  <ecl-source-item
+                    style-class="ecl-animated-numbers__source"
+                    link="/example.html"
+                  >
+                    DG CNECT
+                  </ecl-source-item>
+                </ecl-source>
+              </div>
             </ecl-animated-numbers>`
     });
 

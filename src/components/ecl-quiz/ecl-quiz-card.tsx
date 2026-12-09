@@ -12,12 +12,14 @@ export class EclQuizCard {
   @Prop() flipText: string;
   @Prop() backText: string;
   @Prop() question: string;
+  @Prop() microTitleQuestion: string;
   @Prop() quizName: string;
   @Prop() image: string;
   @Prop() imageAlt: string;
   @Prop() imageDisplay: string;
   @Prop() mainIcon: string;
   @Prop() answer: string;
+  @Prop() microTitleAnswer: string;
   @Prop() answerTitle: string;
   @Prop() itemId: string = `ecl-quiz-item-${Math.random().toString(36).substr(2, 9)}`;
   @Prop() options: string;
@@ -120,6 +122,11 @@ export class EclQuizCard {
                 class={`ecl-quiz-card__question sc-ecl-quiz-${this.theme}`}
                 id={`${this.itemId}-question`}
               >
+              { this.microTitleQuestion &&
+                <div class={`ecl-quiz-card__micro-title sc-ecl-quiz-${this.theme}`}>
+                { this.microTitleQuestion }
+                </div>
+              }
                 { this.question }
               </div>
             }
@@ -230,6 +237,11 @@ export class EclQuizCard {
               >
               { this.answerTitle &&
                 <div class={`ecl-quiz-card__answer-title sc-ecl-quiz-${this.theme}`}>{ this.answerTitle }</div>
+              }
+              { (this.microTitleAnswer && this.variant === 'reveal') &&
+                <div class={`ecl-quiz-card__micro-title sc-ecl-quiz-${this.theme}`}>
+                  { this.microTitleAnswer }
+                </div>
               }
                 { this.answer }
               </div>

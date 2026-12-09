@@ -1,16 +1,21 @@
-import { Component, Prop, h } from '@stencil/core';
+import { Component, Prop, h, Element } from '@stencil/core';
 
 @Component({
   tag: 'ecl-description-list-definition',
   shadow: false,
   scoped: false,
+  styleUrl: 'build/styles/ecl-description-list-definition.css',
 })
 export class EclDescriptionListDefinition {
+  @Element() el: HTMLElement;
   @Prop() type: string = 'text';
   @Prop() styleClass: string = '';
   @Prop({ mutable: true }) theme: string;
   @Prop() items: string;
   @Prop() collapsible: boolean = false;
+  @Prop() withPopover: boolean = false;
+  @Prop({ mutable: true }) hasPopover: boolean = false;
+  @Prop() popoverLabel: string = 'Show more items';
 
   getClass(): string {
     return [
@@ -19,6 +24,28 @@ export class EclDescriptionListDefinition {
       `ecl-description-list__definition--${this.type}`,
       this.styleClass
     ].join(' ');
+  }
+
+  getAttrs() {
+    const attrs = {};
+    if (this.collapsible) {
+      attrs['data-ecl-description-list-collapsible'] = '';
+    }
+    if (this.withPopover) {
+      attrs['data-ecl-description-list-has-popover'] = '';
+    }
+
+    return attrs;
+  }
+
+  getPopover() {
+    return <li class={`ecl-description-list__see_more sc-ecl-description-list-${this.theme}`}>
+              <ecl-popover
+              toggle-label={this.popoverLabel}
+              toggle-class={`sc-ecl-description-list-${this.theme}`}
+              close
+            ></ecl-popover>
+           </li>
   }
 
   getMarkup = (itemsArray) => {
@@ -100,6 +127,19 @@ export class EclDescriptionListDefinition {
 
   componentWillLoad() {
     this.theme = document.documentElement.getAttribute('data-ecl-theme') ?? (this.theme || 'ec');
+
+    if (this.withPopover) {
+      const defList = this.el.closest('.ecl-description-list');
+      if (defList) {
+        const itemsNum = defList.getAttribute('data-ecl-description-list-visible-items');
+        if (itemsNum) {
+          const defItems = JSON.parse(this.items);
+          if (defItems.length > parseInt(itemsNum)) {
+            this.hasPopover = true;
+          }
+        }
+      }
+    }
   }
 
   render() {
@@ -111,9 +151,10 @@ export class EclDescriptionListDefinition {
       >
         <ul
           class={`ecl-description-list__definition-list sc-ecl-description-list-${this.theme}`}
-          {...(this.collapsible ? {'data-ecl-description-list-collapsible': true} : {})}
+          {...(this.getAttrs() ? this.getAttrs() : {})}
         >
           {this.getMarkup(itemsArray)}
+          {this.hasPopover ? this.getPopover() : null}
         </ul>
       </dd>
     )

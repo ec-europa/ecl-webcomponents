@@ -27,10 +27,10 @@
     "url": "https://github.com/ec-europa/ecl-webcomponents"
   },
   "dependencies": {
-    "@stencil/core": "4.45.4"
+    "@stencil/core": "4.45.6"
   },
   "devDependencies": {
     "@stencil/angular-output-target": "1.6.0",
-    "@stencil/react-output-target": "1.8.1"
+    "@stencil/react-output-target": "1.8.2"
   }
 }

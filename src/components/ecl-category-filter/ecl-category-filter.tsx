@@ -75,8 +75,14 @@ export class EclCategoryFilter {
           variant="tertiary"
           size="m"
           data-ecl-category-filter-expand-all
+          icon-position="after"
         >
           {this.expandAllLabel}
+          <ecl-icon
+            slot="icon-after"
+            icon="plus-square"
+            family="phosphor"
+            ></ecl-icon>
         </ecl-button>
       )}
       {(this.collapseAll && this.collapseAllLabel) && (
@@ -85,8 +91,14 @@ export class EclCategoryFilter {
           variant="tertiary"
           size="m"
           data-ecl-category-filter-collapse-all
+          icon-position="after"
         >
           {this.collapseAllLabel}
+          <ecl-icon
+            slot="icon-after"
+            icon="minus-square"
+            family="phosphor"
+            ></ecl-icon>
         </ecl-button>
       )}
         <ul class="ecl-category-filter__list">

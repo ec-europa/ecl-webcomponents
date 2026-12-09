@@ -1,9 +1,25 @@
 import { randomizedLink } from "../../utils/randomizedLink"; 
+import iconsFlag from '@ecl/resources-icons/list-flag-eu-member.json';
+
+const flagOptions = iconsFlag.map((icon) => icon.name);
+let flagLabels = iconsFlag.reduce((labels, icon) => {
+  labels[icon.name] = `Flag - ${icon.label}`;
+  return labels;
+}, {});
+
+// Create 'none' option.
+const iconOptions = ['', ...flagOptions];
+
+flagLabels = {
+  '': 'none',
+  ...flagLabels,
+};
 
 const getArgs = () => {
   return {
     variant: 'link',
     noWrap: false,
+    icon: '',
     url: randomizedLink('/example.html'),
     external: false,
     ariaLabel: 'aria label',
@@ -16,6 +32,14 @@ const getArgTypes = () => {
       type: { name: 'select' },
       options: ['link', 'removable'],
       description: "Tag variant"
+    },
+    icon: {
+      type: { name: 'select' },
+      options: iconOptions,
+      control: {
+        labels: flagLabels,
+      },
+      description: "Add an icon",
     },
     noWrap: {
       name: 'no-wrap',
@@ -50,6 +74,7 @@ const Template = (args) =>
 `<ecl-tag
   variant="${args.variant}"
   url="${args.url}"
+  icon="${args.icon}"
   color-mode="${args.color_mode}"
   aria-label="${args.ariaLabel}"
   external=${args.external}

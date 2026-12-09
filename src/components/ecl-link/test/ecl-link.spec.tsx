@@ -41,7 +41,7 @@ describe('ecl-link', () => {
               path="/example.html"
             >
               Link label
-              <ecl-icon slot="icon-after" icon="check"> 
+              <ecl-icon slot="icon-after" icon="gear" family="phosphor">
             </ecl-link>`,
       });
 
@@ -56,7 +56,7 @@ describe('ecl-link', () => {
               path="/example.html"
             >
               Link label
-              <ecl-icon slot="icon-before" icon="arrow-left"> 
+              <ecl-icon slot="icon-before" icon="envelope" family="phosphor">
             </ecl-link>`,
       });
 
@@ -88,7 +88,7 @@ describe('ecl-link', () => {
               indicator-label="label for screen readers"
             >
               Link label
-              <ecl-icon slot="icon-after" icon="check"> 
+              <ecl-icon slot="icon-after" icon="house" family="phosphor">
             </ecl-link>`,
       });
 

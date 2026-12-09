@@ -18,10 +18,25 @@ export class EclIndicator {
   @Prop() value: string = '';
   @Prop() noScript: boolean = false;
   @Prop() srLabel: string = '';
+  @Prop() position: string;
+  @Prop() shape: string;
+  @Prop() variant: string;
   @Prop() styleClass: string = '';
 
   getClass(): string {
     const styleClasses = ['ecl-indicator', this.styleClass];
+
+    if (this.position) {
+      styleClasses.push(`ecl-indicator--${this.position}`);
+    }
+
+    if (this.variant) {
+      styleClasses.push(`ecl-indicator--${this.variant}`);
+    }
+
+    if (this.shape) {
+      styleClasses.push(`ecl-indicator--${this.shape}`);
+    }
 
     return styleClasses.join(' ').trim();
   }

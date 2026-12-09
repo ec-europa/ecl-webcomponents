@@ -17,9 +17,11 @@ export class EclPopover {
   @Prop({ mutable: true }) theme: string;
   @Prop() styleClass: string;
   @Prop() noScript: boolean = false;
-  @Prop() itemId: string;
+  @Prop() itemId: string = `ecl-popover-${Math.random().toString(36).slice(2, 10)}`;
   @Prop() toggleLabel: string;
+  @Prop() toggleClass: string;
   @Prop() close: boolean = false;
+  @Prop() link: boolean = false;
   @Prop() icon: string;
   @Prop() indicator: boolean = false;
   @Prop() indicatorValue: number;
@@ -28,6 +30,17 @@ export class EclPopover {
     const styleClasses = [
       `ecl-popover`,
       this.styleClass
+    ];
+
+    return styleClasses.join(' ');
+  }
+
+  getToggleClass(): string {
+    const styleClasses = [
+      `ecl-popover__toggle`,
+      `sc-ecl-popover-${this.theme}`,
+      `sc-ecl-link-${this.theme}`,
+      this.toggleClass
     ];
 
     return styleClasses.join(' ');
@@ -71,8 +84,9 @@ export class EclPopover {
       <div 
         class={this.getClass()}
       >
+      { this.link ?
         <ecl-link
-          style-class={`sc-ecl-link-${this.theme} sc-ecl-popover-${this.theme} ecl-popover__toggle`}
+          style-class={this.getToggleClass()}
           variant="standalone"
           {...this.getAttrs()}
         >
@@ -85,7 +99,23 @@ export class EclPopover {
           ></ecl-icon>
         }
           {this.toggleLabel}
-        </ecl-link>
+        </ecl-link> :
+        <ecl-button
+          variant="tertiary"
+          style-class={this.getToggleClass()}
+          {...this.getAttrs()}
+        > 
+          {this.toggleLabel}
+        { this.icon &&
+          <ecl-icon
+            icon={this.icon}
+            size="fluid"
+            style-class="ecl-link__icon--before"
+            slot="icon-after"
+          ></ecl-icon>
+        }
+        </ecl-button>
+      }
         <div
           class="ecl-popover__container"
           id={this.itemId}

@@ -21,8 +21,6 @@ export class EclAnimatedNumbers {
   @Prop() fullWidth: boolean = false;
   @Prop() noScript: boolean = false;
   @Prop({ mutable: true }) counterColor: boolean = true;
-  @Prop() sources: string = '';
-  @Prop() sourcesLabel: string = '';
 
   getClass(): string {
     const styleClasses = [
@@ -64,18 +62,24 @@ export class EclAnimatedNumbers {
     }
 
     // Find all the sources link and make them inverted if a bckground is used
-    if (this.withBackground) {
-      const sources = this.el.querySelectorAll('.ecl-animated-numbers__sources-item a');
+    if (this.withBackground || this.fullWidth) {
+      const sources = this.el.querySelectorAll('.ecl-animated-numbers__sources');
+      if (sources) {
+        sources.forEach((source) => {
+          source.classList.add('ecl-source--inverted');
+        });
+      }
 
-      sources.forEach((source) => {
-        source.classList.add('ecl-link--inverted');
-      });
+      const sourcesItem = this.el.querySelectorAll('.ecl-animated-numbers__sources-item a');
+      if (sourcesItem) {
+        sourcesItem.forEach((source) => {
+          source.classList.add('ecl-link--inverted');
+        });
+      }
     }
   }
 
   render() {
-    const sourcesArray = this.sources ? JSON.parse(this.sources) : '';
-
     const content = (
       <article class="ecl-animated-numbers__wrapper">
         <div 
@@ -84,34 +88,7 @@ export class EclAnimatedNumbers {
         >
           <slot></slot>
         </div>
-      { this.sources &&
-        <footer class="ecl-animated-numbers__sources">
-        { this.sourcesLabel &&
-          <span class="ecl-animated-numbers__sources-label">
-            {this.sourcesLabel}
-          </span>
-        }
-          <ul class="ecl-animated-numbers__sources-list">
-          {sourcesArray.map((source) => (
-            <li class="ecl-animated-numbers__sources-item">
-            { source.path ? (
-              <ecl-link
-                path={source.path}
-                style-class={`ecl-animated-numbers__source sc-ecl-animated-numbers-${this.theme}`}
-              >
-                {source.label}
-              </ecl-link>
-              ) : (
-              <span class="ecl-animated-numbers__source">
-                {source.label}
-              </span>
-              )
-            }
-            </li>
-          ))}
-          </ul>
-        </footer>
-      }
+        <slot name="sources-global"></slot>
       </article>
     );
 

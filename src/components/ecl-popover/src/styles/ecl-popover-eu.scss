@@ -3,6 +3,10 @@
 @use '@ecl/grid/grid' with (
   $theme: theme.$theme
 );
+@use '@ecl/mixins-typography/mixins' with (
+  $typography: var.$typography,
+  $theme: theme.$theme
+);
 @use '@ecl/popover/popover' with (
   $theme: theme.$theme,
   $popover: var.$popover
