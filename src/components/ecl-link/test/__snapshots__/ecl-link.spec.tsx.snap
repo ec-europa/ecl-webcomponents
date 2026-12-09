@@ -25,11 +25,6 @@ exports[`ecl-link renders correctly when external 1`] = `
     <span class="ecl-link__label">
       Link label
     </span>
-    <slot-fb name="icon-after">
-      <ecl-icon class="ecl-link__icon" style-class="ecl-link__icon sc-ecl-link-ec" title-tag="will move you outside of this website">
-        <span class="ecl-icon ecl-icon--xs ecl-link__icon sc-ecl-link-ec wt-icon--placeholder wt-icon-phosphor--arrow-square-out"></span>
-      </ecl-icon>
-    </slot-fb>
   </a>
 </ecl-link>
 `;
@@ -42,8 +37,8 @@ exports[`ecl-link renders correctly with an icon after 1`] = `
       Link label
     </span>
     <slot-fb hidden="" name="icon-after"></slot-fb>
-    <ecl-icon class="ecl-link__icon" icon="check" slot="icon-after">
-      <span class="ecl-icon ecl-icon--xs wt-icon--check wt-icon--placeholder"></span>
+    <ecl-icon class="ecl-link__icon" family="phosphor" icon="gear" slot="icon-after">
+      <span class="ecl-icon ecl-icon--xs wt-icon--placeholder wt-icon-phosphor--gear"></span>
     </ecl-icon>
   </a>
 </ecl-link>
@@ -53,8 +48,8 @@ exports[`ecl-link renders correctly with an icon before 1`] = `
 <ecl-link path="/example.html" theme="ec" variant="standalone">
   <!---->
   <a class="ecl-link ecl-link--icon ecl-link--icon-before ecl-link--standalone" href="/example.html">
-    <ecl-icon class="ecl-link__icon" icon="arrow-left" slot="icon-before">
-      <span class="ecl-icon ecl-icon--xs wt-icon--arrow-left wt-icon--placeholder"></span>
+    <ecl-icon class="ecl-link__icon" family="phosphor" icon="envelope" slot="icon-before">
+      <span class="ecl-icon ecl-icon--xs wt-icon--placeholder wt-icon-phosphor--envelope"></span>
     </ecl-icon>
     <span class="ecl-link__label">
       Link label
@@ -71,8 +66,8 @@ exports[`ecl-link renders correctly with an indicator 1`] = `
       Link label
     </span>
     <span class="ecl-link__icon-container">
-      <ecl-icon class="ecl-link__icon" icon="check" slot="icon-after">
-        <span class="ecl-icon ecl-icon--xs wt-icon--check wt-icon--placeholder"></span>
+      <ecl-icon class="ecl-link__icon" family="phosphor" icon="house" slot="icon-after">
+        <span class="ecl-icon ecl-icon--xs wt-icon--placeholder wt-icon-phosphor--house"></span>
       </ecl-icon>
       <ecl-indicator sr-label="label for screen readers">
         <span class="ecl-indicator" data-ecl-auto-initialized="true" data-ecl-indicator>

@@ -1,4 +1,4 @@
-import { Component, h, Prop, Element } from '@stencil/core';
+import { Component, h, Prop, Element, Fragment } from '@stencil/core';
 
 @Component({
   tag: 'ecl-link',
@@ -30,6 +30,9 @@ export class EclLink {
   @Prop() indicator: boolean = false;
   @Prop() indicatorValue: string;
   @Prop() indicatorLabel: string;
+  @Prop() indicatorPosition: string;
+  @Prop() indicatorShape: string;
+  @Prop() indicatorVariant: string;
 
   getClass(): string {
     const styleClasses = [
@@ -104,6 +107,16 @@ export class EclLink {
     )  
   }
 
+  getIndicator() {
+    return <ecl-indicator 
+              value={this.indicatorValue}
+              sr-label={this.indicatorLabel}
+              position={this.indicatorPosition}
+              shape={this.indicatorShape}
+              variant={this.indicatorVariant}
+            ></ecl-indicator>
+  }
+
   getAttrs() {
     const attrs = {
       'class': this.getClass(),
@@ -141,13 +154,13 @@ export class EclLink {
   render() {
     return (
       <a {...this.getAttrs()}>
-      {this.hasIconBefore && !this.indicator && (
+      {this.hasIconBefore && (!this.indicator || this.indicatorPosition === 'standalone') && (
         <slot name="icon-before"></slot>
       )}
-      {this.indicator && this.hasIconBefore && (
+      {(this.indicator && this.hasIconBefore && this.indicatorPosition !== 'standalone') && (
         <span class="ecl-link__icon-container">
           <slot name="icon-before"></slot>
-          <ecl-indicator value={this.indicatorValue} sr-label={this.indicatorLabel}></ecl-indicator>
+          {this.getIndicator()}
         </span>
       )}
       {(this.hasIconBefore || this.hasIconAfter || this.external) ?
@@ -155,14 +168,17 @@ export class EclLink {
           <slot></slot>
         </span> : <slot></slot>
       }
-      {(this.external || (this.hasIconAfter && !this.indicator)) && (
+      {this.external || this.hasIconAfter && (!this.indicator || this.indicatorPosition === 'standalone') && (
         <slot name="icon-after">{ this.external ? this.getExternal() : '' }</slot>
       )}
-      {this.indicator && this.hasIconAfter && (
+      {(this.indicator && this.hasIconAfter && this.indicatorPosition !== 'standalone') && (
         <span class="ecl-link__icon-container">
           <slot name="icon-after"></slot>
-          <ecl-indicator value={this.indicatorValue} sr-label={this.indicatorLabel}></ecl-indicator>
+          {this.getIndicator()}
         </span>
+      )}
+      {(this.indicator && this.indicatorPosition === 'standalone') && (
+        <Fragment>{this.getIndicator()}</Fragment>
       )}
       </a>
     );

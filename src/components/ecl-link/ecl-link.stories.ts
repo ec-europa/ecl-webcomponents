@@ -1,6 +1,8 @@
 import { randomizedLink } from "../../utils/randomizedLink"; 
 import iconsAll from '@ecl/resources-icons/list-phosphor.json';
 
+iconsAll.unshift('none');
+
 const getArgs = () => {
   return {
     variant: '',
@@ -9,7 +11,7 @@ const getArgs = () => {
     inverted: false,
     branded: false,
     label: 'An ECL link',
-    icon: '',
+    icon: 'none',
     iconPosition: 'after',
     iconRotate: '',
     iconFlip: '',
@@ -17,6 +19,9 @@ const getArgs = () => {
     indicator: false,
     indicatorValue: 2,
     indicatorLabel: '',
+    indicatorPosition: '',
+    indicatorVariant: '',
+    indicatorShape: '',
   };
 };
 
@@ -61,7 +66,7 @@ const getArgTypes = () => {
       type: { name: 'select' },
       options: ['before', 'after'],
       description: 'Before or after the link label',
-      if: { arg: 'icon', truthy: true },
+      if: { arg: 'icon', neq: 'none' },
     },
     iconRotate: {
       name: 'icon rotate',
@@ -72,7 +77,7 @@ const getArgTypes = () => {
         '180',
         '270',
       ],
-      if: { arg: 'icon', truthy: true },
+      if: { arg: 'icon', neq: 'none' },
     },
     iconFlip: {
       name: 'icon flip',
@@ -82,19 +87,19 @@ const getArgTypes = () => {
         'horizontal',
         'vertical',
       ],
-      if: { arg: 'icon', truthy: true },
+      if: { arg: 'icon', neq: 'none'},
     },
     hideLabel: {
       name: 'hide-label',
       type: { name: 'boolean' },
       description: 'hide-label',
-      if: { arg: 'icon', neq: undefined },
+      if: { arg: 'icon', neq: 'none' },
     },
     indicator: {
       name: 'indicator',
       type: { name: 'boolean' },
       description: 'Show an indicator (only visible when label is hidden and icon exists)',
-      if: { arg: 'icon', neq: undefined },
+      if: { arg: 'icon', neq: 'none' },
     },
     indicatorValue: {
       name: 'indicator-value',
@@ -106,7 +111,83 @@ const getArgTypes = () => {
       name: 'indicator-label',
       type: { name: 'string' },
       if: { arg: 'indicator'},
-    }
+    },
+    indicatorPosition: {
+      name: 'indicator-position',
+      type: { name: 'string' },
+      description:
+        "⚠️ When the label is visible use left or standalone if the icon is before and right or standalone if it's after",
+      table: {
+        type: { summary: 'string' },
+        defaultValue: { summary: '' },
+        category: 'Indicator',
+      },
+      control: {
+        type: 'select',
+        labels: {
+          '': 'right',
+          left: 'left',
+          standalone: 'standalone',
+        },
+      },
+      options: ['', 'left', 'standalone'],
+      mapping: {
+        default: 'right',
+        left: 'left',
+        standalone: 'standalone',
+      },
+      if: { arg: 'indicator', eq: true },
+    },
+    indicatorVariant: {
+      name: 'indicator variant',
+      type: { name: 'string' },
+      description: 'Indicator variant',
+      table: {
+        type: { summary: 'string' },
+        defaultValue: { summary: '' },
+        category: 'Indicator',
+      },
+      control: {
+        type: 'select',
+        labels: {
+          '': 'default',
+          success: 'success',
+          info: 'info',
+          warning: 'warning',
+        },
+      },
+      options: ['', 'success', 'info', 'warning'],
+      mapping: {
+        default: '',
+        success: 'success',
+        warning: 'warning',
+        info: 'info',
+      },
+      if: { arg: 'indicator', eq: true },
+    },
+    indicatorShape: {
+      name: 'indicator shape',
+      type: { name: 'string' },
+      description: 'Indicator shape',
+      table: {
+        type: { summary: 'string' },
+        defaultValue: { summary: '' },
+        category: 'Indicator',
+      },
+      control: {
+        type: 'select',
+        labels: {
+          '': 'circle',
+          oval: 'oval',
+        },
+      },
+      options: ['', 'oval'],
+      mapping: {
+        circle: '',
+        oval: 'oval',
+      },
+      if: { arg: 'indicator', eq: true },
+    },
   };
 };
 
@@ -123,10 +204,15 @@ const Template = (args) => {
       external="${args.external}"
       branded="${args.branded}"
       aria-label="Accessibility enhancer"
-      indicator="${args.indicator}"
-      indicator-value="${args.indicatorValue}"
-      indicator-label="${args.indicatorLabel}"
       ${args.hideLabel ? 'hide-label' : ''}
+      ${args.indicator && args.icon !== 'none' ? 
+        `indicator
+         indicator-value="${args.indicatorValue}"
+         indicator-label="${args.indicatorLabel}"
+         indicator-position="${args.indicatorPosition}"
+         indicator-variant="${args.indicatorVariant}"
+         indicator-shape="${args.indicatorShape}"` : ''
+      }
     >
     ${args.icon && args.iconPosition === 'before' ?
       `<ecl-icon 

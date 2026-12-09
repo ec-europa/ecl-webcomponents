@@ -25,14 +25,14 @@
 }
 
 :host .ecl-link:not(.ecl-link--icon-only) ::slotted(ecl-icon[slot='icon-after']) svg {
-  margin-inline-start: var(--s-s);
+  margin-inline-start: var(--s-xs);
   vertical-align: middle;
   height: 1.25rem;
   width: 1.25rem;
 }
 
 :host .ecl-link:not(.ecl-link--icon-only) ::slotted(ecl-icon[slot='icon-before']) svg {
-  margin-inline-end: var(--s-s);
+  margin-inline-end: var(--s-xs);
   vertical-align: middle;
   height: 1.25rem;
   width: 1.25rem;

@@ -33,6 +33,22 @@ describe('ecl-tag', () => {
     expect(page.root).toMatchSnapshot();
   });
 
+  it('renders correctly with an icon', async () => {
+    const page = await newSpecPage({
+      components: [EclTag, EclIcon],
+      html: `<ecl-tag
+              variant="link"
+              url="/example.html"
+              external
+              icon="eu"
+            >
+              An ECL tag with an icon
+            </ecl-tag>`,
+    });
+
+    expect(page.root).toMatchSnapshot();
+  });
+
   it('renders correctly with a custom color mode', async () => {
     const page = await newSpecPage({
       components: [EclTag, EclIcon],

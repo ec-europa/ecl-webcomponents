@@ -472,7 +472,7 @@ exports[`ecl-quiz reveal renders correctly 1`] = `
     </div>
     <div class="ecl-quiz__viewport" data-ecl-quiz-slider>
       <div class="ecl-quiz__list" role="list">
-        <ecl-quiz-card answer="You usually pay the same at home, no extra roaming fees." back-text="Flip back" class="ecl-quiz-card sc-ecl-quiz-ec" data-ecl-quiz-card-flip flip-text="Reveal answer" id="card-reveal-1" image="https://inno-ecl.s3.amazonaws.com/media/examples/example-image.jpg" image-display="reveal" item-id="card-reveal-1" main-icon="sparkle" question="When you travel in the EU, what happens to your roaming charges?" role="listitem" tabindex="0" variant="reveal">
+        <ecl-quiz-card answer="You usually pay the same at home, no extra roaming fees." back-text="Flip back" class="ecl-quiz-card sc-ecl-quiz-ec" data-ecl-quiz-card-flip flip-text="Reveal answer" id="card-reveal-1" image="https://inno-ecl.s3.amazonaws.com/media/examples/example-image.jpg" image-display="reveal" item-id="card-reveal-1" main-icon="sparkle" micro-title-answer="Answer" micro-title-question="Question" question="When you travel in the EU, what happens to your roaming charges?" role="listitem" tabindex="0" variant="reveal">
           <article class="ecl-quiz-card__content sc-ecl-quiz-ec">
             <div class="ecl-quiz-card__front sc-ecl-quiz-ec">
               <div class="ecl-quiz-card__padded sc-ecl-quiz-ec">
@@ -484,6 +484,9 @@ exports[`ecl-quiz reveal renders correctly 1`] = `
                   </div>
                 </div>
                 <div class="ecl-quiz-card__question sc-ecl-quiz-ec" id="card-reveal-1-question">
+                  <div class="ecl-quiz-card__micro-title sc-ecl-quiz-ec">
+                    Question
+                  </div>
                   When you travel in the EU, what happens to your roaming charges?
                 </div>
                 <div class="ecl-quiz-card__flip sc-ecl-quiz-ec">
@@ -505,6 +508,9 @@ exports[`ecl-quiz reveal renders correctly 1`] = `
                   </div>
                 </div>
                 <div class="ecl-quiz-card__answer sc-ecl-quiz-ec" id="card-reveal-1-answer">
+                  <div class="ecl-quiz-card__micro-title sc-ecl-quiz-ec">
+                    Answer
+                  </div>
                   You usually pay the same at home, no extra roaming fees.
                 </div>
                 <div class="ecl-quiz-card__flip sc-ecl-quiz-ec">
@@ -517,7 +523,7 @@ exports[`ecl-quiz reveal renders correctly 1`] = `
             </div>
           </article>
         </ecl-quiz-card>
-        <ecl-quiz-card answer="A valid ID card or passport is usually enough." back-text="Flip back" class="ecl-quiz-card sc-ecl-quiz-ec" data-ecl-quiz-card-flip flip-text="Reveal answer" id="card-reveal-2" image="https://inno-ecl.s3.amazonaws.com/media/examples/example-image2.jpg" image-display="always" item-id="card-reveal-2" main-icon="sparkle" question="What document allows EU citizens to travel freely between most EU countries?" role="listitem" tabindex="0" variant="reveal">
+        <ecl-quiz-card answer="A valid ID card or passport is usually enough." back-text="Flip back" class="ecl-quiz-card sc-ecl-quiz-ec" data-ecl-quiz-card-flip flip-text="Reveal answer" id="card-reveal-2" image="https://inno-ecl.s3.amazonaws.com/media/examples/example-image2.jpg" image-display="always" item-id="card-reveal-2" main-icon="sparkle" micro-title-answer="Answer" micro-title-question="Question" question="What document allows EU citizens to travel freely between most EU countries?" role="listitem" tabindex="0" variant="reveal">
           <article class="ecl-quiz-card__content sc-ecl-quiz-ec">
             <div class="ecl-quiz-card__front sc-ecl-quiz-ec">
               <ecl-picture image="https://inno-ecl.s3.amazonaws.com/media/examples/example-image2.jpg" imgclass="ecl-quiz-card__image sc-ecl-quiz-ec" styleclass="ecl-quiz-card__picture sc-ecl-picture-ec"></ecl-picture>
@@ -530,6 +536,9 @@ exports[`ecl-quiz reveal renders correctly 1`] = `
                   </div>
                 </div>
                 <div class="ecl-quiz-card__question sc-ecl-quiz-ec" id="card-reveal-2-question">
+                  <div class="ecl-quiz-card__micro-title sc-ecl-quiz-ec">
+                    Question
+                  </div>
                   What document allows EU citizens to travel freely between most EU countries?
                 </div>
                 <div class="ecl-quiz-card__flip sc-ecl-quiz-ec">
@@ -551,6 +560,9 @@ exports[`ecl-quiz reveal renders correctly 1`] = `
                   </div>
                 </div>
                 <div class="ecl-quiz-card__answer sc-ecl-quiz-ec" id="card-reveal-2-answer">
+                  <div class="ecl-quiz-card__micro-title sc-ecl-quiz-ec">
+                    Answer
+                  </div>
                   A valid ID card or passport is usually enough.
                 </div>
                 <div class="ecl-quiz-card__flip sc-ecl-quiz-ec">
@@ -563,7 +575,7 @@ exports[`ecl-quiz reveal renders correctly 1`] = `
             </div>
           </article>
         </ecl-quiz-card>
-        <ecl-quiz-card answer="The euro (€) is used in many EU member states.." back-text="Flip back" class="ecl-quiz-card sc-ecl-quiz-ec" data-ecl-quiz-card-flip flip-text="Reveal answer" id="card-reveal-3" item-id="card-reveal-3" main-icon="sparkle" question="What currency is used in many EU countries?" role="listitem" tabindex="0" variant="reveal">
+        <ecl-quiz-card answer="The euro (€) is used in many EU member states.." back-text="Flip back" class="ecl-quiz-card sc-ecl-quiz-ec" data-ecl-quiz-card-flip flip-text="Reveal answer" id="card-reveal-3" item-id="card-reveal-3" main-icon="sparkle" micro-title-answer="Answer" micro-title-question="Question" question="What currency is used in many EU countries?" role="listitem" tabindex="0" variant="reveal">
           <article class="ecl-quiz-card__content sc-ecl-quiz-ec">
             <div class="ecl-quiz-card__front sc-ecl-quiz-ec">
               <div class="ecl-quiz-card__padded sc-ecl-quiz-ec">
@@ -575,6 +587,9 @@ exports[`ecl-quiz reveal renders correctly 1`] = `
                   </div>
                 </div>
                 <div class="ecl-quiz-card__question sc-ecl-quiz-ec" id="card-reveal-3-question">
+                  <div class="ecl-quiz-card__micro-title sc-ecl-quiz-ec">
+                    Question
+                  </div>
                   What currency is used in many EU countries?
                 </div>
                 <div class="ecl-quiz-card__flip sc-ecl-quiz-ec">
@@ -595,6 +610,9 @@ exports[`ecl-quiz reveal renders correctly 1`] = `
                   </div>
                 </div>
                 <div class="ecl-quiz-card__answer sc-ecl-quiz-ec" id="card-reveal-3-answer">
+                  <div class="ecl-quiz-card__micro-title sc-ecl-quiz-ec">
+                    Answer
+                  </div>
                   The euro (€) is used in many EU member states..
                 </div>
                 <div class="ecl-quiz-card__flip sc-ecl-quiz-ec">
@@ -607,7 +625,7 @@ exports[`ecl-quiz reveal renders correctly 1`] = `
             </div>
           </article>
         </ecl-quiz-card>
-        <ecl-quiz-card answer="Duis id mattis libero. Quisque accumsan nisi in nisl ultrices dictum" back-text="Flip back" class="ecl-quiz-card sc-ecl-quiz-ec" data-ecl-quiz-card-flip flip-text="Reveal answer" id="card-reveal-4" item-id="card-reveal-4" main-icon="sparkle" question="Lorem ipsum dolor sit amet, consectetur adipiscing elit?" role="listitem" tabindex="0" variant="reveal">
+        <ecl-quiz-card answer="Duis id mattis libero. Quisque accumsan nisi in nisl ultrices dictum" back-text="Flip back" class="ecl-quiz-card sc-ecl-quiz-ec" data-ecl-quiz-card-flip flip-text="Reveal answer" id="card-reveal-4" item-id="card-reveal-4" main-icon="sparkle" micro-title-answer="Answer" micro-title-question="Question" question="Lorem ipsum dolor sit amet, consectetur adipiscing elit?" role="listitem" tabindex="0" variant="reveal">
           <article class="ecl-quiz-card__content sc-ecl-quiz-ec">
             <div class="ecl-quiz-card__front sc-ecl-quiz-ec">
               <div class="ecl-quiz-card__padded sc-ecl-quiz-ec">
@@ -619,6 +637,9 @@ exports[`ecl-quiz reveal renders correctly 1`] = `
                   </div>
                 </div>
                 <div class="ecl-quiz-card__question sc-ecl-quiz-ec" id="card-reveal-4-question">
+                  <div class="ecl-quiz-card__micro-title sc-ecl-quiz-ec">
+                    Question
+                  </div>
                   Lorem ipsum dolor sit amet, consectetur adipiscing elit?
                 </div>
                 <div class="ecl-quiz-card__flip sc-ecl-quiz-ec">
@@ -639,6 +660,9 @@ exports[`ecl-quiz reveal renders correctly 1`] = `
                   </div>
                 </div>
                 <div class="ecl-quiz-card__answer sc-ecl-quiz-ec" id="card-reveal-4-answer">
+                  <div class="ecl-quiz-card__micro-title sc-ecl-quiz-ec">
+                    Answer
+                  </div>
                   Duis id mattis libero. Quisque accumsan nisi in nisl ultrices dictum
                 </div>
                 <div class="ecl-quiz-card__flip sc-ecl-quiz-ec">
@@ -651,7 +675,7 @@ exports[`ecl-quiz reveal renders correctly 1`] = `
             </div>
           </article>
         </ecl-quiz-card>
-        <ecl-quiz-card answer="Duis id mattis libero. Quisque accumsan nisi in nisl ultrices dictum" back-text="Flip back" class="ecl-quiz-card sc-ecl-quiz-ec" data-ecl-quiz-card-flip flip-text="Reveal answer" id="card-reveal-4" item-id="card-reveal-4" main-icon="sparkle" question="Lorem ipsum dolor sit amet, consectetur adipiscing elit?" role="listitem" tabindex="0" variant="reveal">
+        <ecl-quiz-card answer="Duis id mattis libero. Quisque accumsan nisi in nisl ultrices dictum" back-text="Flip back" class="ecl-quiz-card sc-ecl-quiz-ec" data-ecl-quiz-card-flip flip-text="Reveal answer" id="card-reveal-4" item-id="card-reveal-4" main-icon="sparkle" micro-title-answer="Answer" micro-title-question="Question" question="Lorem ipsum dolor sit amet, consectetur adipiscing elit?" role="listitem" tabindex="0" variant="reveal">
           <article class="ecl-quiz-card__content sc-ecl-quiz-ec">
             <div class="ecl-quiz-card__front sc-ecl-quiz-ec">
               <div class="ecl-quiz-card__padded sc-ecl-quiz-ec">
@@ -663,6 +687,9 @@ exports[`ecl-quiz reveal renders correctly 1`] = `
                   </div>
                 </div>
                 <div class="ecl-quiz-card__question sc-ecl-quiz-ec" id="card-reveal-4-question">
+                  <div class="ecl-quiz-card__micro-title sc-ecl-quiz-ec">
+                    Question
+                  </div>
                   Lorem ipsum dolor sit amet, consectetur adipiscing elit?
                 </div>
                 <div class="ecl-quiz-card__flip sc-ecl-quiz-ec">
@@ -683,6 +710,9 @@ exports[`ecl-quiz reveal renders correctly 1`] = `
                   </div>
                 </div>
                 <div class="ecl-quiz-card__answer sc-ecl-quiz-ec" id="card-reveal-4-answer">
+                  <div class="ecl-quiz-card__micro-title sc-ecl-quiz-ec">
+                    Answer
+                  </div>
                   Duis id mattis libero. Quisque accumsan nisi in nisl ultrices dictum
                 </div>
                 <div class="ecl-quiz-card__flip sc-ecl-quiz-ec">

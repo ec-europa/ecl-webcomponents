@@ -18,11 +18,11 @@ export class EclGalleryItem {
   @Prop() ariaLabel: string;
   @Prop() publicationDate: string;
   @Prop() videoLength: string;
+  @Prop() titleAlwaysVisible: boolean = false;
   @Prop() itemTitle: string;
   @Prop() meta: string;
   @Prop() type: string = 'image';
   @Prop() elId: string;
-
 
   getClass(): string {
     return [
@@ -72,7 +72,7 @@ export class EclGalleryItem {
       `sc-ecl-gallery-${this.theme}`,
     ];
 
-    if (this.type !== 'image') {
+    if (this.type !== 'image' || this.titleAlwaysVisible) {
       capClasses.push(`ecl-gallery__description--visible`);
     }
 

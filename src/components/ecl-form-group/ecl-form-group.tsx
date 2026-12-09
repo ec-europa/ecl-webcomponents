@@ -27,6 +27,7 @@ export class EclFormGroup {
   @Prop() tag: string = 'div';
   @Prop() name: string;
   @Prop() invalidIcon: string = 'warning-circle';
+  @Prop() helperClass: string;
   @Prop() labelClass: string;
 
   getClass(): string {
@@ -99,7 +100,7 @@ export class EclFormGroup {
       }
       { this.helperText ? 
         <div
-          class="ecl-help-block"
+          class={`ecl-help-block ${this.helperClass ? ` ${this.helperClass}` : ''}`}
           {...(this.labelTag === 'legend' ? { 'aria-hidden': 'true' } : {})}
         >
           {this.helperText}

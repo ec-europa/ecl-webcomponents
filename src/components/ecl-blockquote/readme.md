@@ -20,10 +20,11 @@
 
 ## Slots
 
-| Slot        | Description      |
-| ----------- | ---------------- |
-|             | The default slot |
-| `"sources"` |                  |
+| Slot                | Description      |
+| ------------------- | ---------------- |
+|                     | The default slot |
+| `"picture-sources"` |                  |
+| `"sources"`         |                  |
 
 
 ## Dependencies

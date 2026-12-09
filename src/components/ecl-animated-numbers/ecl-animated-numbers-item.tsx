@@ -20,8 +20,6 @@ export class EclAnimatedNumbersItem {
   @Prop() itemPrefixLabel: string;
   @Prop() itemSuffixLabel: string;
   @Prop() value: string;
-  @Prop() sources: string = '';
-  @Prop() sourcesLabel: string = '';
 
   getClass(): string {
     const styleClasses = [
@@ -38,8 +36,6 @@ export class EclAnimatedNumbersItem {
   }
 
   render() {
-    const sourcesArray = this.sources ? JSON.parse(this.sources) : '';
-    
     return (
       <Host
         class={this.getClass()}
@@ -57,7 +53,6 @@ export class EclAnimatedNumbersItem {
             icon={this.icon}
             size="xl"
             family="phosphor"
-            color={this.counterColor ? 'primary' : ''}
             style-class={`ecl-animated-number__icon sc-ecl-animated-numbers-${this.theme}`}
           >
           </ecl-icon>
@@ -100,34 +95,7 @@ export class EclAnimatedNumbersItem {
             {this.description}
           </div>
         }
-        { this.sources &&
-          <div class={`ecl-animated-numbers__sources sc-ecl-animated-numbers-${this.theme}`}>
-          { this.sourcesLabel &&
-            <span class={`ecl-animated-numbers__sources-label sc-ecl-animated-numbers-${this.theme}`}>
-              {this.sourcesLabel}
-            </span>
-          }
-            <ul class={`ecl-animated-numbers__sources-list sc-ecl-animated-numbers-${this.theme}`}>
-              {sourcesArray.map((source) => (
-                <li class={`ecl-animated-numbers__sources-item sc-ecl-animated-numbers-${this.theme}`}>
-                { source.path ? (
-                  <ecl-link
-                    path={source.path}
-                    style-class={`ecl-animated-numbers__source sc-ecl-animated-numbers-${this.theme}`}
-                  >
-                    {source.label}
-                  </ecl-link>
-                  ) : (
-                  <span class={`ecl-animated-numbers__source sc-ecl-animated-numbers-${this.theme}`}>
-                    {source.label}
-                  </span>
-                  )
-                }
-                </li>
-              ))}
-            </ul>
-          </div>
-        }
+        <slot name="sources"></slot>
         </div>
       </Host>
     );

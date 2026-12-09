@@ -9,6 +9,7 @@
 
 | Property       | Attribute       | Description | Type      | Default            |
 | -------------- | --------------- | ----------- | --------- | ------------------ |
+| `helperClass`  | `helper-class`  |             | `string`  | `undefined`        |
 | `helperId`     | `helper-id`     |             | `string`  | `undefined`        |
 | `helperText`   | `helper-text`   |             | `string`  | `undefined`        |
 | `hideLabel`    | `hide-label`    |             | `boolean` | `false`            |
